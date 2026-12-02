@@ -30,7 +30,7 @@ TEMPLATES = [
         'tag': 'The concert score',
         'short': 'Engraved Victorian capitals and a French-house serif for tempo marks. Ceremonial, warm, unmistakably a concert score.',
         'lede': 'Engraved Victorian capitals, a French-house serif for tempos, and the spacing of a printed concert score.',
-        'about': 'The Ravel is the template for the concert hall. The title is set in engraved Victorian capitals, tempo and metronome marks in a French-house serif, and instrument names in a classic book face. It reads like an edition from a publisher, which is how an orchestra decides, before a note is played, how seriously to take the chart.',
+        'about': 'The Ravel is the template for the concert hall. The title is set in engraved Victorian capitals, tempo and metronome marks in a French-house serif, and instrument names in a classic book face. It reads like a published edition, and an orchestra plays it like one.',
         'best': 'Concert, pops, and holiday programs',
         'title_font': 'Engraved Victorian capitals', 'tempo_font': 'French-house serif', 'names': 'Classic serif', 'layouts': '1',
         'extra': ['Engraved-style title capitals and a French-house tempo face', 'Italic bar numbers under every bar of the score'],
@@ -38,9 +38,9 @@ TEMPLATES = [
     {
         'slug': 'the-shostakovich', 'no': 'No. 2', 'name': 'The Shostakovich',
         'tag': 'The modern score',
-        'short': 'Wide-tracked geometric capitals, bold Bodoni tempos, and circled rehearsal numbers. Eight title-block layouts, so nothing needs nudging.',
+        'short': 'Wide-tracked geometric capitals, bold Bodoni tempos, and circled rehearsal numbers. Eight title-block layouts, each spaced to fit.',
         'lede': 'Wide-tracked geometric capitals, bold Bodoni tempos, and circled rehearsal numbers, with eight title-block layouts built in.',
-        'about': 'The Shostakovich is clean, modern, and architectural. Titles are set in wide-tracked geometric capitals between fine rules, tempos in bold Bodoni, rehearsal marks in circles. It comes as eight files, one for each kind of title block: one or two title lines, with or without a subtitle, with or without a dedication line. Pick the one that fits and the spacing is already right.',
+        'about': 'The Shostakovich is clean, modern, and architectural. Titles are set in wide-tracked geometric capitals between fine rules, tempos in bold Bodoni, rehearsal marks in circles. It comes as eight files, one for each kind of title block: one or two title lines, with or without a subtitle, with or without a dedication line. Choose the one that fits, and the spacing is already right.',
         'best': 'Contemporary, film, and game scores',
         'title_font': 'Wide-tracked geometric capitals', 'tempo_font': 'Bold Bodoni', 'names': 'Geometric sans', 'layouts': '8',
         'extra': ['Eight title-block layouts: 1 or 2 title lines, subtitle, dedication', 'Circled rehearsal numbers and bold Bodoni tempo marks'],
@@ -289,7 +289,7 @@ def home():
     <div class="center">
       <div class="caps">The collection</div>
       <h2 class="h2-italic">Three house styles for orchestral scores</h2>
-      <p class="sub">Each one is a complete Sibelius score with 24 parts already laid out, with studio-ready titles and page numbering, ready to print in US and A3/A4.</p>
+      <p class="sub">Each is a complete Sibelius score with all 24 parts laid out, titled, and numbered, ready to print in US and A3/A4 sizes.</p>
     </div>
     <div class="grid3">
 {"".join(card(t) for t in TEMPLATES)}    </div>
@@ -309,9 +309,9 @@ def home():
     <h2 class="h2-italic">Built perfectly, so you can spend your time writing</h2>
   </div>
   <div class="three">
-    <div><h3>It looks published</h3><p>Titles, tempos, rehearsal marks, and bar numbers are styled and placed like an engraved edition, on the score and on every part. Players trust a chart that looks like this.</p></div>
-    <div><h3>It reads fast on the stand</h3><p>Studio-ready titling and page numbering on every page, so nobody loses their place. Tempo marks sit above the top staff and above the strings, where conductors look.</p></div>
-    <div><h3>The setup is already done</h3><p>Spacing lives in the styles and engraving rules, not in hand-dragged objects. Skip the layout work and start writing on bar one.</p></div>
+    <div><h3>It looks published</h3><p>Titles, tempos, rehearsal marks, and bar numbers are set like an engraved edition, on the score and on every part. A page this finished is taken seriously before a note is played.</p></div>
+    <div><h3>Everything in its place</h3><p>Titles, tempo marks, rehearsal marks, and page numbers sit exactly where players and conductors expect them, clear and easy to read.</p></div>
+    <div><h3>The setup is already done</h3><p>Every style, position, and spacing rule is already set. Skip the layout work and start writing in bar one.</p></div>
   </div>
 </section>
 
@@ -326,14 +326,14 @@ def home():
     <p>Everything a copyist would set up by hand, done once and done properly.</p>
   </div>
   <dl class="facts">
-    <div><dt>Studio-ready titling</dt><dd>Every score and part is titled and page-numbered the way scoring stages and orchestra librarians expect, so players find their place at a glance.</dd></div>
-    <div><dt>Custom lines</dt><dd>Lines for the techniques and transitions that come up in modern music, built in, and ready to drop on the page.</dd></div>
-    <div><dt>Print-ready</dt><dd>Ready to print yourself or send straight to the orchestra librarian.</dd></div>
-    <div><dt>US and UK/EU sizes</dt><dd>Formatted for both: US paper (11 × 17 in score, 9 × 12 in parts) and UK/EU paper (A3 score, A4 parts).</dd></div>
-    <div><dt>Full score and 24 parts</dt><dd>Mirrored score margins for binding; titles and spacing set for every part, with tacet pages ready.</dd></div>
-    <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves, and strings. Hide what you don’t need.</dd></div>
-    <div><dt>One place to type</dt><dd>Title, composer, show, and version all read from File › Info and update everywhere.</dd></div>
-    <div><dt>A complete house style</dt><dd>Text, rehearsal marks, tempos, dynamics, and chord symbols, all styled to match.</dd></div>
+    <div><dt>Studio-ready titling</dt><dd>Every page of the score and parts is titled and numbered the way scoring stages and orchestra librarians expect.</dd></div>
+    <div><dt>Custom lines</dt><dd>The lines modern music calls for, built in and ready to use.</dd></div>
+    <div><dt>Print-ready</dt><dd>Print it yourself, or send it straight to the orchestra librarian.</dd></div>
+    <div><dt>US and UK/EU sizes</dt><dd>11 × 17 score and 9 × 12 parts for the US. A3 score and A4 parts for the UK and Europe.</dd></div>
+    <div><dt>Full score and 24 parts</dt><dd>Every part is titled, spaced, and laid out, with tacet pages ready.</dd></div>
+    <div><dt>Full orchestra</dt><dd>Triple winds, full brass, percussion, harp, organ, choir, and strings. Use what you need and hide the rest.</dd></div>
+    <div><dt>One place to type</dt><dd>Type the title, composer, and show once, and every page updates.</dd></div>
+    <div><dt>A complete house style</dt><dd>Text, tempos, rehearsal marks, dynamics, and chord symbols, all designed to match.</dd></div>
   </dl>
   </div>
 </section>
@@ -493,7 +493,7 @@ def bundle():
 <section class="band">
   <div class="wrap section">
     <div class="center"><div class="caps">What’s in the set</div><h2 class="h2-italic">One for every room you write for</h2>
-    <p class="sub">Bought one at a time the three templates come to {usd(BUNDLE["was"])}. Together they are {usd(BUNDLE["price"])}.</p></div>
+    <p class="sub">Bought separately, the three templates come to {usd(BUNDLE["was"])}. Together they are {usd(BUNDLE["price"])}.</p></div>
     <div class="grid3">
 {cards}    </div>
   </div>

@@ -261,3 +261,4 @@ p,li,.lede{text-wrap:pretty}
 .field input,.field select{font-style:normal}
 @media (max-width:640px){.row2 .field+.field{margin-top:10px}}
 .requires-deal{margin:0 0 8px;font-size:16px}
+.facts dd,.three p{text-wrap:balance}
