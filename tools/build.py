@@ -173,9 +173,25 @@ def head(title, desc, path, og, extra_head='', body_class=''):
 </header>
 '''
 
+FREEBIE = 'https://payhip.com/b/IcAgn'
+
+def freebie():
+    return f'''
+<section class="freebie" aria-labelledby="freebie-h">
+  <div class="wrap freebie-in">
+    <img src="/img/parts-checklist-360.webp" srcset="/img/parts-checklist-360.webp 360w, /img/parts-checklist-720.webp 720w" sizes="160px" width="160" height="207" alt="The Orchestral Parts Checklist, page one" loading="lazy" decoding="async">
+    <div>
+      <div class="caps-sm">Free download</div>
+      <h2 id="freebie-h">The Orchestral Parts Checklist</h2>
+      <p>Two pages to run through before any part goes to a player: page turns, cues, multirests, headers, tacets and printing. Free, with occasional emails about new templates and guides.</p>
+      <a class="btn btn-solid" href="{FREEBIE}" rel="noopener">Get the free checklist</a>
+    </div>
+  </div>
+</section>'''
+
 def foot():
     links = ''.join(f'<a href="/templates/{t["slug"]}/">{t["name"]}</a>' for t in TEMPLATES)
-    return f'''
+    return freebie() + f'''
 <footer class="site-footer">
   <div class="wrap">
     <a class="wordmark" href="/">Fair Copy</a>
