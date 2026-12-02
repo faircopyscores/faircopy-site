@@ -155,7 +155,7 @@ def head(title, desc, path, og, extra_head='', body_class=''):
     <a href="/#templates">Templates</a>
     <a href="/templates/complete-set/">The Complete Set</a>
     <a href="/title-page-generator/">Title Page Tool</a>
-    <a href="/guides/orchestral-score-template-sibelius/">Guide</a>
+    <a href="/guides/">Guides</a>
     <a href="/faq/">FAQ</a>
   </nav>
 </header>
@@ -167,7 +167,7 @@ def foot():
 <footer class="site-footer">
   <div class="wrap">
     <a class="wordmark" href="/">Fair Copy</a>
-    <nav class="foot-nav" aria-label="Footer">{links}<a href="/templates/complete-set/">The Complete Set</a><a href="/title-page-generator/">Title Page Tool</a><a href="/guides/orchestral-score-template-sibelius/">Guide</a><a href="/faq/">FAQ</a><a href="mailto:{CONTACT}">Contact</a></nav>
+    <nav class="foot-nav" aria-label="Footer">{links}<a href="/templates/complete-set/">The Complete Set</a><a href="/title-page-generator/">Title Page Tool</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a href="mailto:{CONTACT}">Contact</a></nav>
     <span class="caps-sm">Orchestral templates for Sibelius</span>
   </div>
 </footer>
@@ -467,7 +467,7 @@ def guide():
     r, s, k = TEMPLATES[0], TEMPLATES[1], TEMPLATES[2]
     lds = ld({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'How to lay out an orchestral score and parts in Sibelius', 'description': desc,
               'image': [SITE + src(r, 'score', 1320)], 'datePublished': '2026-12-02', 'dateModified': TODAY,
-              'author': {'@id': SITE + '/#org'}, 'publisher': ORG, 'mainEntityOfPage': SITE + url}) + ld(crumbs_ld([('Guide', url)]))
+              'author': {'@id': SITE + '/#org'}, 'publisher': ORG, 'mainEntityOfPage': SITE + url}) + ld(crumbs_ld([('Guides', '/guides/'), ('Score layout in Sibelius', url)]))
     fig = lambda t, kind, cap: f'<figure>{pic(t, kind, cap, "(max-width:760px) 92vw, 720px")}<figcaption>{cap}</figcaption></figure>'
     return head('How to Lay Out an Orchestral Score in Sibelius | Fair Copy', desc, url, '/og/fair-copy.png', lds) + f'''
 <main id="main">
@@ -502,9 +502,61 @@ def guide():
     <p>Fair Copy templates are complete Sibelius scores with 24 parts, set up exactly this way, in US and A3/A4 sizes. Choose <a href="/templates/{r["slug"]}/">{r["name"]}</a> for the concert hall, <a href="/templates/{s["slug"]}/">{s["name"]}</a> for a modern page, or <a href="/templates/{k["slug"]}/">{k["name"]}</a> for the scoring stage. Each is {usd(PRICE)}, or <a href="/templates/complete-set/">all three for {usd(BUNDLE["price"])}</a>.</p>
     <div class="actions"><a class="btn btn-solid" href="/#templates">See the templates</a></div>
   </div>
+  {more_guides('orchestral-score-template-sibelius')}
 </article>
 </main>
 ''' + foot() + '</body>\n</html>\n'
+
+import re as _re
+from guides import GUIDES
+GUIDE_LIST = [{'slug': 'orchestral-score-template-sibelius', 'title': 'How to lay out an orchestral score and parts in Sibelius',
+               'desc': 'Paper sizes, title blocks, page numbering, tempo marks and parts, the way studios and librarians expect.'}] + GUIDES
+
+def more_guides(cur):
+    items = ''.join(f'<li><a href="/guides/{g["slug"]}/">{g["title"]}</a></li>' for g in GUIDE_LIST if g['slug'] != cur)
+    return f'<h2>More guides</h2><ul>{items}</ul>'
+
+def guide_page(g):
+    url = f'/guides/{g["slug"]}/'
+    tmap = {t['slug']: t for t in TEMPLATES}
+    first = []
+    def figrep(m):
+        t = tmap[m.group(1)]; first.append(t)
+        return f'<figure>{pic(t, m.group(2), m.group(3), "(max-width:760px) 92vw, 720px")}<figcaption>{m.group(3)}</figcaption></figure>'
+    body = _re.sub(r'\{fig:([a-z-]+):([a-z0-9-]+):([^}]+)\}', figrep, g['body'])
+    img = [SITE + src(first[0], 'score', 1320)] if first else []
+    lds = ld({'@context': 'https://schema.org', '@type': 'Article', 'headline': g['title'], 'description': g['desc'], 'image': img,
+              'datePublished': g['date'], 'dateModified': TODAY, 'author': {'@id': SITE + '/#org'}, 'publisher': ORG,
+              'mainEntityOfPage': SITE + url}) + ld(crumbs_ld([('Guides', '/guides/'), (g['title'], url)]))
+    return head(g['seo_title'] + ' | Fair Copy', g['desc'], url, '/og/fair-copy.png', lds) + f"""
+<main id="main">
+<article class="wrap prose">
+  <div class="caps"><a href="/guides/">Guides</a></div>
+  <h1>{g['title']}</h1>
+  <p class="lede">{g['lede']}</p>
+{body}
+  {more_guides(g['slug'])}
+</article>
+</main>
+""" + foot() + '</body>\n</html>\n'
+
+def guides_index():
+    url = '/guides/'
+    desc = 'Free guides to orchestral score and parts layout: score order, formatting parts, paper sizes, and setting up Sibelius.'
+    lds = ld({'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Fair Copy guides', 'url': SITE + url, 'description': desc,
+              'hasPart': [{'@type': 'Article', 'headline': g['title'], 'url': f'{SITE}/guides/{g["slug"]}/'} for g in GUIDE_LIST]}) + ld(crumbs_ld([('Guides', url)]))
+    cards = ''.join(f'<li><h2><a href="/guides/{g["slug"]}/">{g["title"]}</a></h2><p>{g["desc"]}</p></li>' for g in GUIDE_LIST)
+    return head('Orchestral Score & Parts Layout Guides | Fair Copy', desc, url, '/og/fair-copy.png', lds) + f"""
+<main id="main">
+<div class="wrap prose">
+  <div class="caps">Guides</div>
+  <h1>Guides to orchestral score layout</h1>
+  <p class="lede">How professional scores and parts are set up, from score order to paper sizes. Free to read, written for composers and orchestrators.</p>
+  <ul class="guide-list">{cards}</ul>
+  <div class="callout"><h2>Skip the setup</h2><p>Fair Copy templates come with all of this already done, in US and A3/A4 sizes.</p><div class="actions"><a class="btn btn-solid" href="/#templates">See the templates</a></div></div>
+</div>
+</main>
+""" + foot() + '</body>\n</html>\n'
 
 def tool():
     url = '/title-page-generator/'
@@ -599,10 +651,13 @@ write('templates/complete-set/index.html', bundle())
 write('faq/index.html', faq_page())
 write('title-page-generator/index.html', tool())
 write('guides/orchestral-score-template-sibelius/index.html', guide())
+write('guides/index.html', guides_index())
+for g in GUIDES:
+    write(f'guides/{g["slug"]}/index.html', guide_page(g))
 write('404.html', notfound())
 for old, new in [('hark-style', 'the-ravel'), ('the-williams', 'the-korngold')]:
     write(f'templates/{old}/index.html', redirect(f'/templates/{new}/'))
-urls = ['/'] + [f'/templates/{t["slug"]}/' for t in TEMPLATES] + ['/templates/complete-set/', '/title-page-generator/', '/guides/orchestral-score-template-sibelius/', '/faq/']
+urls = ['/'] + [f'/templates/{t["slug"]}/' for t in TEMPLATES] + ['/templates/complete-set/', '/title-page-generator/', '/guides/', '/guides/orchestral-score-template-sibelius/'] + [f'/guides/{g["slug"]}/' for g in GUIDES] + ['/faq/']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 write('site.webmanifest', json.dumps({'name': BRAND, 'short_name': BRAND, 'start_url': '/', 'display': 'browser', 'background_color': '#F4EEE2', 'theme_color': '#F4EEE2',

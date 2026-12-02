@@ -194,3 +194,12 @@ legend,.lab{display:block;padding:0;margin:0 0 8px;font-size:13px;letter-spacing
 .btn[disabled]{opacity:.45;cursor:default}
 #tp-status{min-height:1.5em;margin:14px 0 0;font-size:16px;font-style:italic}
 @media (max-width:640px){.tool{padding-top:24px}.tool .preview{position:static}}
+.prose ol,.prose ul{padding-left:1.3em}
+.prose .caps a{color:inherit;text-decoration:none}
+.guide-list{list-style:none;padding:0!important;margin:40px 0 0}
+.guide-list li{padding:22px 0;border-top:1px solid var(--rule,#cdbf9f)}
+.guide-list h2{margin:0;font-size:24px}
+.guide-list h2 a{color:inherit;text-decoration:none}
+.guide-list p{margin:6px 0 0;font-size:18px}
+.prose .compare table{width:100%;border-collapse:collapse;font-size:17px}
+.prose .compare th,.prose .compare td{text-align:left;padding:10px 8px;border-bottom:1px solid #d8ccb0;vertical-align:top}
