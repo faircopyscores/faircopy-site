@@ -222,7 +222,7 @@ def set_block(tag='h2', cta='Buy the set'):
       {ORULE}
       <div class="priceline"><span class="price">{usd(BUNDLE["price"])} <s>{usd(BUNDLE["was"])}</s></span><span class="caps-sm">Three templates · one price</span></div>
       <a class="btn btn-solid" href="{buy_link(BUNDLE["name"], BUNDLE["price"])}">{cta} · {usd(BUNDLE["price"])}</a>
-      <p class="caps-sm" style="margin-top:12px">The Ravel needs three fonts sold separately. <a href="/faq/">See fonts</a></p>
+      <p class="note-fonts"><strong>Before you buy:</strong> {requires_inline(TEMPLATES[0])}</p>
     </div>
   </div>'''
 
@@ -234,6 +234,7 @@ def card(t):
           <div class="caps" style="font-size:13px">{t["no"]} · <span class="tag" style="letter-spacing:.02em;text-transform:none;font-size:16px">{t["tag"]}</span></div>
           <h3><a href="{u}">{t["name"]}</a></h3>
           <p>{t["short"]}</p>
+          {'<p class="note-fonts">Needs three fonts sold separately. <a href="' + u + '#fonts">Which fonts?</a></p>' if t.get('requires') else ''}
           <div class="card-foot"><span class="price">{usd(PRICE)}</span><a href="{u}">See the pages</a></div>
         </div>
       </article>
@@ -368,12 +369,18 @@ m.srcset=b.dataset.srcset;m.src=b.dataset.src;m.alt=b.dataset.alt;m.width=b.data
 document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});});});
 </script>'''
 
+def requires_inline(t):
+    req = t.get('requires')
+    links = ', '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u, _ in req[:-1]) + ' and ' + f'<a href="{req[-1][1]}" rel="noopener">{req[-1][0]}</a>'
+    total = sum(p for _, _, p in req)
+    return f'{t["name"]} needs three fonts you buy separately from Notation Central: {links} ({usd(total)} together). The other two templates need nothing extra.'
+
 def requires_html(t, where='box'):
     req = t.get('requires')
     if not req: return ''
     items = ''.join(f'<li><a href="{u}" rel="noopener">{n}</a> · {usd(p)}</li>' for n, u, p in req)
     names = ', '.join(n for n, _, _ in req[:-1]) + ' and ' + req[-1][0]
-    return f'''<div class="requires" role="note">
+    return f'''<div class="requires" id="fonts" role="note">
       <strong>Fonts sold separately.</strong> {t["name"]} is built around three engraving fonts from Notation Central: {names}. They are not included, and the template will not look right without them. Buy and install them before you open the file.
       <ul>{items}</ul>
       <span class="caps-sm">Everything else it needs is included or already on your computer.</span>
