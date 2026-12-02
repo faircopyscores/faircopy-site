@@ -24,6 +24,9 @@ def usd(x): return f'${x:,.2f}'
 TEMPLATES = [
     {
         'slug': 'the-ravel', 'no': 'No. 1', 'name': 'The Ravel',
+        'requires': [('Pantheon V', 'https://www.notationcentral.com/product/pantheon-v/', 39.99),
+                     ('Risoluto', 'https://www.notationcentral.com/product/risoluto/', 39.99),
+                     ('Roman Ionic', 'https://www.notationcentral.com/product/roman-ionic/', 24.99)],
         'tag': 'The concert score',
         'short': 'Engraved Victorian capitals and a French-house serif for tempo marks. Ceremonial, warm, unmistakably a concert score.',
         'lede': 'Engraved Victorian capitals, a French-house serif for tempos, and the spacing of a printed concert score.',
@@ -67,7 +70,7 @@ FAQ = [
     ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show and version once. The score and all 24 parts update together.'),
     ('Can I change the instrumentation?', 'Yes. It is a normal Sibelius score: hide the staves you don’t need, or add instruments the usual way. Every part already has its own title block and tacet page.'),
     ('How do I buy and get the files?', 'Press Buy and send the pre-filled email. We reply with a secure payment link, and your files arrive by email once it is paid.'),
-    ('Which fonts do I need?', 'The full font list for each template will be published here before launch.'),
+    ('Which fonts do I need?', 'Each download includes the free Norfolk music fonts (an engraved-style set built for Sibelius, shared under the SIL Open Font License) and any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a> and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the samples.'),
     ('Which versions of Sibelius does it work with?', 'The templates are made for current Sibelius on Mac and Windows. If you are on an older version, email us before you buy and we will confirm it opens.'),
     ('Does it work with Dorico, Finale or MuseScore?', 'Not yet. These are Sibelius files.'),
     ('Can I see it before I buy?', 'Yes. Each template has a free sample PDF with two score pages and three parts, so you can print it and put it on a stand.'),
@@ -219,6 +222,7 @@ def set_block(tag='h2', cta='Buy the set'):
       {ORULE}
       <div class="priceline"><span class="price">{usd(BUNDLE["price"])} <s>{usd(BUNDLE["was"])}</s></span><span class="caps-sm">Three templates · one price</span></div>
       <a class="btn btn-solid" href="{buy_link(BUNDLE["name"], BUNDLE["price"])}">{cta} · {usd(BUNDLE["price"])}</a>
+      <p class="caps-sm" style="margin-top:12px">The Ravel needs three fonts sold separately. <a href="/faq/">See fonts</a></p>
     </div>
   </div>'''
 
@@ -364,6 +368,17 @@ m.srcset=b.dataset.srcset;m.src=b.dataset.src;m.alt=b.dataset.alt;m.width=b.data
 document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});});});
 </script>'''
 
+def requires_html(t, where='box'):
+    req = t.get('requires')
+    if not req: return ''
+    items = ''.join(f'<li><a href="{u}" rel="noopener">{n}</a> · {usd(p)}</li>' for n, u, p in req)
+    names = ', '.join(n for n, _, _ in req[:-1]) + ' and ' + req[-1][0]
+    return f'''<div class="requires" role="note">
+      <strong>Fonts sold separately.</strong> {t["name"]} is built around three engraving fonts from Notation Central: {names}. They are not included, and the template will not look right without them. Buy and install them before you open the file.
+      <ul>{items}</ul>
+      <span class="caps-sm">Everything else it needs is included or already on your computer.</span>
+    </div>'''
+
 def product(t):
     url = f'/templates/{t["slug"]}/'
     others = [o for o in TEMPLATES if o is not t]
@@ -400,6 +415,7 @@ def product(t):
     <p class="lede">{t["lede"]}</p>
     {ORULE}
     <div class="priceline"><span class="price">{usd(PRICE)}</span><span class="caps-sm">Sibelius template · one-time purchase</span></div>
+    {requires_html(t)}
     <a class="btn btn-solid" href="{buy_link(t["name"], PRICE)}">Buy {t["name"]} · {usd(PRICE)}</a>
     <a class="btn" href="/templates/complete-set/">All three for {usd(BUNDLE["price"])} · save {usd(BUNDLE["save"])}</a>
     <a class="btn" href="{sample}" download>Download the free sample PDF</a>
