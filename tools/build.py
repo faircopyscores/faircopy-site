@@ -175,6 +175,7 @@ def home():
   </div>
   <dl class="facts">
     <div><dt>Studio-ready titling</dt><dd>Every score and part is titled and page-numbered the way scoring stages and orchestra librarians expect, so players find their place at a glance.</dd></div>
+    <div><dt>Custom lines</dt><dd>Lines for the techniques and transitions that come up in modern music, built in and ready to drop on the page.</dd></div>
     <div><dt>Full score</dt><dd>Tabloid, 11 × 17 in, mirrored margins.</dd></div>
     <div><dt>24 parts</dt><dd>9 × 12 in, titles and spacing set for each.</dd></div>
     <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves, strings.</dd></div>
@@ -222,6 +223,7 @@ def product(t):
       <li>For Sibelius, Mac and Windows</li>
       <li>Full score, 11 × 17 in, and 24 parts, 9 × 12 in</li>
       <li>Studio-ready titles and page numbering on score and parts</li>
+      <li>Custom lines for modern techniques, built in</li>
       <li>Title, composer and show typed once in File › Info</li>
       <li>Best for: {t["best"]}</li>
     </ul>
