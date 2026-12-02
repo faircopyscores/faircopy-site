@@ -177,8 +177,8 @@ def home():
     <div><dt>Studio-ready titling</dt><dd>Every score and part is titled and page-numbered the way scoring stages and orchestra librarians expect, so players find their place at a glance.</dd></div>
     <div><dt>Custom lines</dt><dd>Lines for the techniques and transitions that come up in modern music, built in and ready to drop on the page.</dd></div>
     <div><dt>Print-ready</dt><dd>Ready to print yourself or send straight to the orchestra librarian.</dd></div>
-    <div><dt>Full score</dt><dd>Tabloid, 11 × 17 in, mirrored margins.</dd></div>
-    <div><dt>24 parts</dt><dd>9 × 12 in, titles and spacing set for each.</dd></div>
+    <div><dt>US and UK/EU sizes</dt><dd>Every template comes formatted for both: US paper (11 × 17 in score, 9 × 12 in parts) and UK/EU paper.</dd></div>
+    <div><dt>Full score and 24 parts</dt><dd>Mirrored score margins; titles and spacing set for every part.</dd></div>
     <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves, strings.</dd></div>
     <div><dt>One place to type</dt><dd>Title, composer, show and version all read from File › Info.</dd></div>
     <div><dt>House style</dt><dd>Text, rehearsal marks, tempos and chord symbols, all styled.</dd></div>
@@ -200,7 +200,7 @@ def product(t):
     thumbs = [('score', 'Show the score', 'first page of the full score'), ('part', 'Show the flute part', 'first page of the flute part'), ('title', 'Show the title block', 'title block')]
     tb = ''.join(f'\n      <button type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{lab}" data-src="{img(t, k)}" data-alt="{t["name"]}, {alt}"><img src="{img(t, k)}" alt=""></button>' for i, (k, lab, alt) in enumerate(thumbs))
     return head(f'{t["name"]} — Sibelius orchestral template · Fair Copy',
-                f'{t["name"]}: {t["lede"]} Full score (11 × 17) and 24 parts (9 × 12) for Sibelius.',
+                f'{t["name"]}: {t["lede"]} Full score and 24 parts for Sibelius, in US and UK/EU sizes.',
                 f'/templates/{t["slug"]}/', img(t, 'score')) + f'''
 <main>
 <div class="wrap crumbs"><a href="/#templates">Templates</a> <span aria-hidden="true">◆</span> {t["name"]}</div>
@@ -222,7 +222,7 @@ def product(t):
     <a class="btn" href="/#set">Or all three for {BUNDLE["price"]}</a>
     <ul class="spec">
       <li>For Sibelius, Mac and Windows</li>
-      <li>Full score, 11 × 17 in, and 24 parts, 9 × 12 in</li>
+      <li>Full score and 24 parts, in US (11 × 17 / 9 × 12 in) and UK/EU sizes</li>
       <li>Studio-ready titles and page numbering on score and parts</li>
       <li>Custom lines for modern techniques, built in</li>
       <li>Print-ready: print it yourself or send it to the librarian</li>
