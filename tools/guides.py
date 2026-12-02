@@ -8,7 +8,7 @@ GUIDES = [
         'kicker': 'Guide',
         'title': 'Orchestral score order: how to list the instruments in a full score',
         'seo_title': 'Orchestral Score Order: Instrument Order in a Full Score',
-        'desc': 'The standard order of instruments in an orchestral score, from piccolo to double bass, including where saxophones, harp, piano, choir and soloists go.',
+        'desc': 'The standard order of instruments in an orchestral score, from piccolo to double bass, including where saxophones, harp, piano, choir, and soloists go.',
         'lede': 'Every conductor reads a full score from the top down in the same order. Put the instruments where they expect them and they will find every entry at a glance.',
         'body': '''
 <h2>The four families, top to bottom</h2>
@@ -19,7 +19,7 @@ GUIDES = [
 <li><strong>Percussion</strong>, including timpani</li>
 <li><strong>Strings</strong></li>
 </ol>
-<p>Instruments that sit outside those families, such as harp, keyboards, soloists and choir, go between the percussion and the strings.</p>
+<p>Instruments that sit outside those families, such as harp, keyboards, soloists, and choir, go between the percussion and the strings.</p>
 
 <h2>Woodwinds</h2>
 <p>Within each family, instruments run from highest to lowest, with the auxiliary instrument next to its parent:</p>
@@ -54,7 +54,7 @@ GUIDES = [
 </ol>
 <p>Naming staves by player rather than by instrument keeps the score short and tells the section exactly who plays what. A percussion list at the front of the score says which instruments each player needs.</p>
 
-<h2>Harp, keyboards, soloists and choir</h2>
+<h2>Harp, keyboards, soloists, and choir</h2>
 <ol>
 <li>Harp</li>
 <li>Keyboards: piano, celesta, organ (with its pedal staff)</li>
@@ -71,13 +71,13 @@ GUIDES = [
 <li>Cello</li>
 <li>Double bass</li>
 </ol>
-{fig:the-ravel:score:A full score in standard order: woodwinds, brass, timpani, percussion, organ, harp, choir and strings.}
+{fig:the-ravel:score:A full score in standard order: woodwinds, brass, timpani, percussion, organ, harp, choir, and strings.}
 
 <h2>Brackets and barlines</h2>
-<p>Each family gets its own bracket on the left of the system, and barlines run through each family but break between families. That makes the four groups easy to see even on a crowded page. Piano, organ and harp use a brace rather than a bracket.</p>
+<p>Each family gets its own bracket on the left of the system, and barlines run through each family but break between families. That makes the four groups easy to see even on a crowded page. Piano, organ, and harp use a brace rather than a bracket.</p>
 
 <h2>Film and commercial scores</h2>
-<p>Studio scores follow the same order, with a rhythm section (drums, bass, guitar, keyboards) placed after the percussion and before harp. Synths and pre-recorded tracks usually go just above the strings or on a separate reference staff at the bottom.</p>
+<p>Studio scores follow the same order, with a rhythm section (drums, bass, guitar, and keyboards) placed after the percussion and before harp. Synths and pre-recorded tracks usually go just above the strings or on a separate reference staff at the bottom.</p>
 
 <h2>Instrumentation page</h2>
 <p>Professional scores repeat the same order on an instrumentation page at the front. The free <a href="/title-page-generator/">title page generator</a> reads the instruments from your score and lays out that page for you.</p>
@@ -89,21 +89,21 @@ GUIDES = [
         'kicker': 'Guide',
         'title': 'How to format orchestral parts that players can read',
         'seo_title': 'How to Format Orchestral Parts: A Checklist',
-        'desc': 'A checklist for professional orchestral parts: paper size, headers and page numbers, page turns, multirests, cues, rehearsal marks, tacet pages and printing.',
+        'desc': 'A checklist for professional orchestral parts: paper size, headers and page numbers, page turns, multirests, cues, rehearsal marks, tacet pages, and printing.',
         'lede': 'Players never see the score. The part is the whole of your piece as far as they are concerned, and it has to work at sight, under a stand light, with a page turn coming.',
         'body': '''
 <h2>1. Paper size</h2>
 <p>In the US, orchestral parts are usually printed on 9 × 12 in paper. Larger 10 × 13 in is also used, especially in theatre. In the UK and Europe, parts are usually A4, and some publishers use the larger B4. Letter paper (8.5 × 11 in) works for small ensembles but feels cramped for orchestral parts. See <a href="/guides/a3-vs-tabloid-paper-size-scores/">A3 vs tabloid</a> for score sizes.</p>
 
 <h2>2. A title on the first page, a header on every page</h2>
-<p>The first page needs the title, composer and arranger, and the part name in the top left corner, large enough to read from a step away. Every following page should repeat the part name and title in a running header, with a page number. On a session, pages get separated. A player should be able to pick up any loose page and know what it is.</p>
-{fig:the-ravel:flute-part:A part's first page: part name top left, title, credits and a version in the footer.}
+<p>The first page needs the title, composer, and arranger, and the part name in the top left corner, large enough to read from a step away. Every following page should repeat the part name and title in a running header, with a page number. On a session, pages get separated. A player should be able to pick up any loose page and know what it is.</p>
+{fig:the-ravel:flute-part:A part's first page: part name top left, title, credits, and a version in the footer.}
 
 <h2>3. Page turns</h2>
 <p>Plan page turns before anything else. A turn needs a few bars of rest at the bottom right of a right-hand page, enough time to turn without stopping. If the music never rests, put the turn where the player can drop out for a moment, or add a "V.S." (volti subito, turn quickly) and keep the next page's first system easy. Never make a player turn in the middle of a solo.</p>
 
 <h2>4. Multirests and counting</h2>
-<p>Combine empty bars into multirests and show the number clearly. Break multirests at every rehearsal mark, double barline, key or time signature change and tempo change, so a player counting forty bars can check their place along the way.</p>
+<p>Combine empty bars into multirests and show the number clearly. Break multirests at every rehearsal mark, double barline, key or time signature change, and tempo change, so a player counting forty bars can check their place along the way.</p>
 
 <h2>5. Cues</h2>
 <p>After a long rest, add a small cue of something the player will clearly hear, usually the last two to four bars before they come in, labelled with the instrument. Cues stop wrong entries, and they make a conductor's life far easier in rehearsal.</p>
@@ -112,7 +112,7 @@ GUIDES = [
 <p>Use large, boxed or circled rehearsal letters or numbers that match the score exactly. Number the first bar of every system at least; studio parts often number every bar.</p>
 
 <h2>7. Tempo marks and instructions</h2>
-<p>Tempo changes, metronome marks and instructions like "mute" or "change to piccolo" belong above the staff, early enough to act on. Give instrument changes at least a few bars, and repeat the change at the entry: "Piccolo" over the first note.</p>
+<p>Tempo changes, metronome marks, and instructions like "mute" or "change to piccolo" belong above the staff, early enough to act on. Give instrument changes at least a few bars, and repeat the change at the entry: "Piccolo" over the first note.</p>
 
 <h2>8. Tacet pages</h2>
 <p>If a player does not play in a movement or a cue, give them a page that says so: the title, and "TACET" in large letters. That way the book stays in order and nobody wonders whether a page is missing.</p>
@@ -121,11 +121,11 @@ GUIDES = [
 <p>Parts use a larger staff than scores, because they are read from further away. A staff of around 7 mm is common for orchestral parts. Leave room between systems for dynamics and markings, and keep the number of systems per page even from page to page.</p>
 
 <h2>10. Proof, then print</h2>
-<p>Play through each part against the score, or at least check every entry, rest count, key change and dynamic. Print a test page at full size and put it on a music stand: what looks fine on screen often turns out too small in the hall.</p>
+<p>Play through each part against the score, or at least check every entry, rest count, key change, and dynamic. Print a test page at full size and put it on a music stand: what looks fine on screen often turns out too small in the hall.</p>
 
 <div class="callout">
 <h2>Parts that are already set up</h2>
-<p>Every Fair Copy template comes with 24 parts already laid out this way: titles, running headers, page numbers, tacet pages and the right paper sizes for the US and UK/EU.</p>
+<p>Every Fair Copy template comes with 24 parts already laid out this way: titles, running headers, page numbers, tacet pages, and the right paper sizes for the US and UK/EU.</p>
 <div class="actions"><a class="btn btn-solid" href="/#templates">See the templates</a></div>
 </div>
 ''',

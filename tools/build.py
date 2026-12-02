@@ -31,25 +31,25 @@ TEMPLATES = [
         'short': 'Engraved Victorian capitals and a French-house serif for tempo marks. Ceremonial, warm, unmistakably a concert score.',
         'lede': 'Engraved Victorian capitals, a French-house serif for tempos, and the spacing of a printed concert score.',
         'about': 'The Ravel is the template for the concert hall. The title is set in engraved Victorian capitals, tempo and metronome marks in a French-house serif, and instrument names in a classic book face. It reads like an edition from a publisher, which is how an orchestra decides, before a note is played, how seriously to take the chart.',
-        'best': 'Concert, pops and holiday programs',
+        'best': 'Concert, pops, and holiday programs',
         'title_font': 'Engraved Victorian capitals', 'tempo_font': 'French-house serif', 'names': 'Classic serif', 'layouts': '1',
         'extra': ['Engraved-style title capitals and a French-house tempo face', 'Italic bar numbers under every bar of the score'],
     },
     {
         'slug': 'the-shostakovich', 'no': 'No. 2', 'name': 'The Shostakovich',
         'tag': 'The modern score',
-        'short': 'Wide-tracked geometric capitals, bold Bodoni tempos and circled rehearsal numbers. Eight title-block layouts, so nothing needs nudging.',
-        'lede': 'Wide-tracked geometric capitals, bold Bodoni tempos and circled rehearsal numbers, with eight title-block layouts built in.',
-        'about': 'The Shostakovich is clean, modern and architectural. Titles are set in wide-tracked geometric capitals between fine rules, tempos in bold Bodoni, rehearsal marks in circles. It comes as eight files, one for each kind of title block: one or two title lines, with or without a subtitle, with or without a dedication line. Pick the one that fits and the spacing is already right.',
-        'best': 'Contemporary, film and game scores',
+        'short': 'Wide-tracked geometric capitals, bold Bodoni tempos, and circled rehearsal numbers. Eight title-block layouts, so nothing needs nudging.',
+        'lede': 'Wide-tracked geometric capitals, bold Bodoni tempos, and circled rehearsal numbers, with eight title-block layouts built in.',
+        'about': 'The Shostakovich is clean, modern, and architectural. Titles are set in wide-tracked geometric capitals between fine rules, tempos in bold Bodoni, rehearsal marks in circles. It comes as eight files, one for each kind of title block: one or two title lines, with or without a subtitle, with or without a dedication line. Pick the one that fits and the spacing is already right.',
+        'best': 'Contemporary, film, and game scores',
         'title_font': 'Wide-tracked geometric capitals', 'tempo_font': 'Bold Bodoni', 'names': 'Geometric sans', 'layouts': '8',
         'extra': ['Eight title-block layouts: 1 or 2 title lines, subtitle, dedication', 'Circled rehearsal numbers and bold Bodoni tempo marks'],
     },
     {
         'slug': 'the-korngold', 'no': 'No. 3', 'name': 'The Korngold',
         'tag': 'The studio score',
-        'short': 'Bold Times, condensed instrument names and large time signatures. The scoring-stage classic, readable from the back desk.',
-        'lede': 'Bold Times, condensed instrument names and large time signatures: the plain, fast-reading page of the scoring stage.',
+        'short': 'Bold Times, condensed instrument names, and large time signatures. The scoring-stage classic, readable from the back desk.',
+        'lede': 'Bold Times, condensed instrument names, and large time signatures: the plain, fast-reading page of the scoring stage.',
         'about': 'The Korngold is the plain, fast-reading page of the scoring stage. Bold Times titles, condensed bold instrument names, and large time signatures that a conductor can catch at a glance. Nothing decorative, nothing in the way. When the red light is on and the clock is running, this is the layout to put on the stands.',
         'best': 'Recording sessions and pops concerts',
         'title_font': 'Bold Times', 'tempo_font': 'Bold Times', 'names': 'Condensed bold sans', 'layouts': '1',
@@ -62,15 +62,15 @@ COMMON_SPEC = [
     'Custom lines for modern techniques, built in',
     'Full score and 24 parts, in US (11 × 17 / 9 × 12 in) and UK/EU (A3 / A4) sizes',
     'Print-ready: print it yourself or send it to the librarian',
-    'Title, composer and show typed once in File › Info',
+    'Title, composer, and show typed once in File › Info',
 ]
 
 FAQ = [
     ('What do I get?', 'Sibelius template files for the full score and its 24 parts, in US sizes (11 × 17 in score, 9 × 12 in parts) and UK/EU sizes (A3 score, A4 parts), plus PDFs showing how the score and parts print and a short read-me.'),
-    ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show and version once. The score and all 24 parts update together.'),
+    ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show, and version once. The score and all 24 parts update together.'),
     ('Can I change the instrumentation?', 'Yes. It is a normal Sibelius score: hide the staves you don’t need, or add instruments the usual way. Every part already has its own title block and tacet page.'),
     ('How do I buy and get the files?', 'Press Buy and send the pre-filled email. We reply with a secure payment link, and your files arrive by email once it is paid.'),
-    ('Which fonts do I need?', 'Each download includes the free Norfolk music fonts (an engraved-style set built for Sibelius, shared under the SIL Open Font License) and any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a> and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the samples Notation Central takes 10% off Risoluto and Roman Ionic when you buy them together.'),
+    ('Which fonts do I need?', 'Each download includes the free Norfolk music fonts (an engraved-style set built for Sibelius, shared under the SIL Open Font License) and any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a>, and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the samples Notation Central takes 10% off Risoluto and Roman Ionic when you buy them together.'),
     ('Which versions of Sibelius does it work with?', 'The templates are made for current Sibelius on Mac and Windows. If you are on an older version, email us before you buy and we will confirm it opens.'),
     ('Does it work with Dorico, Finale or MuseScore?', 'Not yet. These are Sibelius files.'),
     ('Can I see it before I buy?', 'Yes. Each template page has a preview PDF of the score and a few parts, so you can see exactly how your music will look on the page.'),
@@ -187,7 +187,7 @@ def freebie():
     <div>
       <div class="caps-sm">Free download</div>
       <h2 id="freebie-h">The Orchestral Parts Checklist</h2>
-      <p>Two pages to run through before any part goes to a player: page turns, cues, multirests, headers, tacets and printing. Free, with occasional emails about new templates and guides.</p>
+      <p>Two pages to run through before any part goes to a player: page turns, cues, multirests, headers, tacets, and printing. Free, with occasional emails about new templates and guides.</p>
       <a class="btn btn-solid" href="{FREEBIE}" rel="noopener">Get the free checklist</a>
     </div>
   </div>
@@ -210,23 +210,23 @@ def roster(cls=''):
     return f'''<div class="roster {cls}">
   <p class="roster-k">Music written in these templates has been performed by</p>
   <ul><li>New York Philharmonic</li><li>San Francisco Symphony</li><li>BBC Concert Orchestra</li></ul>
-  <p class="roster-more">and by concert and studio orchestras in Los Angeles, London, Nashville, Vienna and Budapest</p>
+  <p class="roster-more">and by concert and studio orchestras in Los Angeles, London, Nashville, Vienna, and Budapest</p>
 </div>'''
 
-PROOF = 'Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by concert and studio orchestras in Los Angeles, London, Nashville, Vienna and Budapest.'
+PROOF = 'Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by concert and studio orchestras in Los Angeles, London, Nashville, Vienna, and Budapest.'
 
 def faq_html(pairs, open_first=True):
     return ''.join(f'<details{" open" if i == 0 and open_first else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(pairs))
 
 def set_block(tag='h2', cta='Buy the set'):
-    names = ', '.join(t['name'] for t in TEMPLATES[:-1]) + ' and ' + TEMPLATES[-1]['name']
+    names = ', '.join(t['name'] for t in TEMPLATES[:-1]) + ', and ' + TEMPLATES[-1]['name']
     thumbs = ''.join(pic(t, 'score', '', '(max-width:700px) 40vw, 240px') for t in TEMPLATES)
     return f'''<div class="set">
     <div class="set-sheets" aria-hidden="true">{thumbs}</div>
     <div class="set-copy">
       <div class="caps">Best value · Save {usd(BUNDLE["save"])}</div>
       <{tag}>{BUNDLE["name"]}</{tag}>
-      <p class="lede">All three house styles in one download: {names}. The right page for the concert hall, the scoring stage and everything between.</p>
+      <p class="lede">All three house styles in one download: {names}. The right page for the concert hall, the scoring stage, and everything between.</p>
       {ORULE}
       <div class="priceline"><span class="price">{usd(BUNDLE["price"])} <s>{usd(BUNDLE["was"])}</s></span><span class="caps-sm">Three templates · one price</span></div>
       <a class="btn btn-solid" href="{buy_link(BUNDLE["name"], BUNDLE["price"])}">{cta} · {usd(BUNDLE["price"])}</a>
@@ -309,7 +309,7 @@ def home():
     <h2 class="h2-italic">Built perfectly, so you can spend your time writing</h2>
   </div>
   <div class="three">
-    <div><h3>It looks published</h3><p>Titles, tempos, rehearsal marks and bar numbers are styled and placed like an engraved edition, on the score and on every part. Players trust a chart that looks like this.</p></div>
+    <div><h3>It looks published</h3><p>Titles, tempos, rehearsal marks, and bar numbers are styled and placed like an engraved edition, on the score and on every part. Players trust a chart that looks like this.</p></div>
     <div><h3>It reads fast on the stand</h3><p>Studio-ready titling and page numbering on every page, so nobody loses their place. Tempo marks sit above the top staff and above the strings, where conductors look.</p></div>
     <div><h3>The setup is already done</h3><p>Spacing lives in the styles and engraving rules, not in hand-dragged objects. Skip the layout work and start writing on bar one.</p></div>
   </div>
@@ -327,13 +327,13 @@ def home():
   </div>
   <dl class="facts">
     <div><dt>Studio-ready titling</dt><dd>Every score and part is titled and page-numbered the way scoring stages and orchestra librarians expect, so players find their place at a glance.</dd></div>
-    <div><dt>Custom lines</dt><dd>Lines for the techniques and transitions that come up in modern music, built in and ready to drop on the page.</dd></div>
+    <div><dt>Custom lines</dt><dd>Lines for the techniques and transitions that come up in modern music, built in, and ready to drop on the page.</dd></div>
     <div><dt>Print-ready</dt><dd>Ready to print yourself or send straight to the orchestra librarian.</dd></div>
     <div><dt>US and UK/EU sizes</dt><dd>Formatted for both: US paper (11 × 17 in score, 9 × 12 in parts) and UK/EU paper (A3 score, A4 parts).</dd></div>
     <div><dt>Full score and 24 parts</dt><dd>Mirrored score margins for binding; titles and spacing set for every part, with tacet pages ready.</dd></div>
-    <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves and strings. Hide what you don’t need.</dd></div>
-    <div><dt>One place to type</dt><dd>Title, composer, show and version all read from File › Info and update everywhere.</dd></div>
-    <div><dt>A complete house style</dt><dd>Text, rehearsal marks, tempos, dynamics and chord symbols, all styled to match.</dd></div>
+    <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves, and strings. Hide what you don’t need.</dd></div>
+    <div><dt>One place to type</dt><dd>Title, composer, show, and version all read from File › Info and update everywhere.</dd></div>
+    <div><dt>A complete house style</dt><dd>Text, rehearsal marks, tempos, dynamics, and chord symbols, all styled to match.</dd></div>
   </dl>
   </div>
 </section>
@@ -345,7 +345,7 @@ def home():
   </div>
   <div class="three">
     <div><div class="num">1</div><h3>Open the template</h3><p>Choose the US or A3/A4 file and open it in Sibelius. The full orchestra and all 24 parts are already there.</p></div>
-    <div><div class="num">2</div><h3>Type your title once</h3><p>Fill in File › Info. The title block, headers and footers update on the score and every part.</p></div>
+    <div><div class="num">2</div><h3>Type your title once</h3><p>Fill in File › Info. The title block, headers, and footers update on the score and every part.</p></div>
     <div><div class="num">3</div><h3>Write, then print</h3><p>Write your music. When you’re done, print the set yourself or send the PDFs to the librarian.</p></div>
   </div>
 </section>
@@ -381,14 +381,14 @@ def fonts_total(t):
 
 def requires_inline(t):
     req = t.get('requires')
-    links = ', '.join(f'<a class="nw" href="{u}" rel="noopener">{n}</a>' for n, u, _ in req[:-1]) + ' and ' + f'<a class="nw" href="{req[-1][1]}" rel="noopener">{req[-1][0]}</a>'
+    links = ', '.join(f'<a class="nw" href="{u}" rel="noopener">{n}</a>' for n, u, _ in req[:-1]) + ', and ' + f'<a class="nw" href="{req[-1][1]}" rel="noopener">{req[-1][0]}</a>'
     return f'{t["name"]} also needs three fonts from Notation Central, sold separately: {links} <span class="nw">({usd(fonts_total(t))} with their bundle discount)</span>. The other two need nothing extra.'
 
 def requires_html(t, where='box'):
     req = t.get('requires')
     if not req: return ''
     items = ''.join(f'<li><a href="{u}" rel="noopener">{n}</a> · {usd(p)}</li>' for n, u, p in req)
-    names = ', '.join(n for n, _, _ in req[:-1]) + ' and ' + req[-1][0]
+    names = ', '.join(n for n, _, _ in req[:-1]) + ', and ' + req[-1][0]
     return f'''<div class="requires" id="fonts" role="note">
       <strong>Fonts sold separately.</strong> {t["name"]} is built around three engraving fonts from Notation Central: {names}. They are not included, and the template will not look right without them. Buy and install them before you open the file.
       <ul>{items}</ul>
@@ -459,8 +459,8 @@ def product(t):
   <div class="main-col groups">
     <div><h3>Woodwinds</h3><p>Flutes 1.2, Piccolo 3, Oboes 1.2, English Horn, Clarinets 1.2 in B♭, Bass Clarinet, Bassoons 1.2, Contrabassoon</p></div>
     <div><h3>Brass</h3><p>Horns 1.3 and 2.4 in F, Trumpets 1.2 and 3 in B♭, Trombones 1.2, Bass Trombone, Tuba</p></div>
-    <div><h3>Percussion &amp; keys</h3><p>Timpani, three percussion staves, Organ and Pedals, Harp</p></div>
-    <div><h3>Voices &amp; strings</h3><p>Choir, 1st and 2nd Violins, Violas, Cellos, Basses</p></div>
+    <div><h3>Percussion &amp; keys</h3><p>Timpani, three percussion staves, Organ and Pedals, and Harp</p></div>
+    <div><h3>Voices &amp; strings</h3><p>Choir, 1st and 2nd Violins, Violas, Cellos, and Basses</p></div>
   </div>
 </section>
 
@@ -481,7 +481,7 @@ def product(t):
 
 def bundle():
     url = '/templates/complete-set/'
-    desc = f'All three Fair Copy Sibelius orchestral templates in one download: The Ravel, The Shostakovich and The Korngold. {usd(BUNDLE["price"])}, save {usd(BUNDLE["save"])}.'
+    desc = f'All three Fair Copy Sibelius orchestral templates in one download: The Ravel, The Shostakovich, and The Korngold. {usd(BUNDLE["price"])}, save {usd(BUNDLE["save"])}.'
     lds = ld(product_ld(BUNDLE['name'], desc, url, src(TEMPLATES[0], 'score', 1320), BUNDLE['price'], 'FC-COMPLETE-SET')) + ld(crumbs_ld([('Templates', '/#templates'), (BUNDLE['name'], url)]))
     cards = ''.join(card(t) for t in TEMPLATES)
     return head('The Complete Set — 3 Sibelius Orchestral Templates | Fair Copy', desc, url, '/og/fair-copy.png', lds, 'has-bar') + f'''
@@ -524,7 +524,7 @@ def faq_page():
 
 def guide():
     url = '/guides/orchestral-score-template-sibelius/'
-    desc = 'How to lay out an orchestral score and parts in Sibelius: paper sizes, title blocks, page numbering, tempo marks and parts, the way studios and librarians expect.'
+    desc = 'How to lay out an orchestral score and parts in Sibelius: paper sizes, title blocks, page numbering, tempo marks, and parts, the way studios and librarians expect.'
     r, s, k = TEMPLATES[0], TEMPLATES[1], TEMPLATES[2]
     lds = ld({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'How to lay out an orchestral score and parts in Sibelius', 'description': desc,
               'image': [SITE + src(r, 'score', 1320)], 'datePublished': '2026-12-02', 'dateModified': TODAY,
@@ -535,28 +535,28 @@ def guide():
 <article class="wrap prose">
   <div class="caps">Guide</div>
   <h1>How to lay out an orchestral score and parts in Sibelius</h1>
-  <p class="lede">A score that looks professional gets a better first read. Here is what orchestras, scoring stages and librarians expect to see on the page, and how to set it up in Sibelius.</p>
+  <p class="lede">A score that looks professional gets a better first read. Here is what orchestras, scoring stages, and librarians expect to see on the page, and how to set it up in Sibelius.</p>
 
   <h2>1. Use the paper sizes players expect</h2>
   <p>In the US, full scores are usually printed on tabloid paper (11 × 17 in) and parts on 9 × 12 in. In the UK and Europe the usual pair is A3 for the score and A4 for parts. Set the size in Layout › Document Setup before you write anything, because changing it later reflows every page. For a bound score, mirror the margins so the inside edge has room for the binding.</p>
 
   <h2>2. Build a title block that reads at a glance</h2>
-  <p>The first page should show the title, the composer, lyricist and arranger, and what the chart is for: the orchestra, show or session. In Sibelius, type these once in File › Info and let the text on the page read from those fields. Then the score and every part stay in step when something changes.</p>
-  {fig(r, 'title-block', 'A title block that reads from File › Info: show, title, composer, lyricist and arranger.')}
+  <p>The first page should show the title, the composer, lyricist, and arranger, and what the chart is for: the orchestra, show or session. In Sibelius, type these once in File › Info and let the text on the page read from those fields. Then the score and every part stay in step when something changes.</p>
+  {fig(r, 'title-block', 'A title block that reads from File › Info: show, title, composer, lyricist, and arranger.')}
 
   <h2>3. Put a title and page number on every page</h2>
-  <p>On a session, pages get separated and stands get swapped. Every page of the score and of each part should carry the part name, the title and the page number in its header, and a version in the footer, so a player can find their place in seconds.</p>
+  <p>On a session, pages get separated and stands get swapped. Every page of the score and of each part should carry the part name, the title, and the page number in its header, and a version in the footer, so a player can find their place in seconds.</p>
 
   <h2>4. Number the bars and place tempo marks where conductors look</h2>
   <p>Studio scores number every bar, usually beneath the bottom staff, so anyone can call a bar number and everyone can find it. Tempo text and rehearsal marks belong above the top staff and again above the strings. In Sibelius these are system objects: choose where they appear in Appearance › House Style › System Object Positions.</p>
   {fig(k, 'score', 'Bar numbers under every bar, large time signatures, and tempo marks above the top staff and the strings.')}
 
   <h2>5. Keep spacing in the styles, not in dragged objects</h2>
-  <p>If you nudge text by hand, the layout breaks the moment the page size or the music changes. Set positions in the text styles, Default Positions and Appearance › Engraving Rules, so the layout holds when the music changes.</p>
+  <p>If you nudge text by hand, the layout breaks the moment the page size or the music changes. Set positions in the text styles, Default Positions, and Appearance › Engraving Rules, so the layout holds when the music changes.</p>
 
   <h2>6. Make the parts as carefully as the score</h2>
   <p>Players only ever see their part. Each one needs its own title block, sensible multirests, a clear tacet page when the instrument doesn’t play, and the same fonts and marks as the score.</p>
-  {fig(s, 'flute-part', 'A part with its own title block, header and tacet bar.')}
+  {fig(s, 'flute-part', 'A part with its own title block, header, and tacet bar.')}
 
   <div class="callout">
     <h2>Or start with all of this already done</h2>
@@ -571,7 +571,7 @@ def guide():
 import re as _re
 from guides import GUIDES
 GUIDE_LIST = [{'slug': 'orchestral-score-template-sibelius', 'title': 'How to lay out an orchestral score and parts in Sibelius',
-               'desc': 'Paper sizes, title blocks, page numbering, tempo marks and parts, the way studios and librarians expect.'}] + GUIDES
+               'desc': 'Paper sizes, title blocks, page numbering, tempo marks, and parts, the way studios and librarians expect.'}] + GUIDES
 
 def more_guides(cur):
     items = ''.join(f'<li><a href="/guides/{g["slug"]}/">{g["title"]}</a></li>' for g in GUIDE_LIST if g['slug'] != cur)
@@ -637,7 +637,7 @@ def tool():
 </div>
 <section class="wrap tool">
   <form id="tp-form" onsubmit="return false">
-    <label class="drop" id="tp-drop"><input type="file" id="tp-file" accept="application/pdf,.pdf"><strong>Drop your score PDF here</strong>or click to choose a file. We read the title, credits and instrument names from the first page.</label>
+    <label class="drop" id="tp-drop"><input type="file" id="tp-file" accept="application/pdf,.pdf"><strong>Drop your score PDF here</strong>or click to choose a file. We read the title, credits, and instrument names from the first page.</label>
     <p id="tp-status" role="status" aria-live="polite"></p>
 
     <fieldset><legend>Style</legend><div class="styles">{styles}</div></fieldset>
@@ -684,7 +684,7 @@ def tool():
   <div class="side"><h2>How it works</h2></div>
   <div class="main-col">
     <details open><summary>Is my score uploaded anywhere?</summary><p>No. The PDF is read by your own browser and never sent to us or anyone else.</p></details>
-    <details><summary>What does it read from my score?</summary><p>The title, the composer, lyricist and arranger, the orchestra or concert line, and the instrument names down the left of the first page of music. You can correct anything before you download.</p></details>
+    <details><summary>What does it read from my score?</summary><p>The title, the composer, lyricist, and arranger, the orchestra or concert line, and the instrument names down the left of the first page of music. You can correct anything before you download.</p></details>
     <details><summary>What if my score is a scan?</summary><p>A scanned score has no text to read, so type the details into the fields.</p></details>
     <details><summary>Is it free?</summary><p>Yes. Use the pages on any score you like.</p></details>
   </div>
