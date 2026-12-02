@@ -189,7 +189,7 @@ def home():
 
 <section id="about" class="quote">
   <div class="caps">Heard in concert</div>
-  <p style="margin-top:24px">Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by orchestras in Los Angeles, London, Nashville and Budapest.</p>
+  <p style="margin-top:24px">Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by concert and studio orchestras in Los Angeles, London, Nashville and Budapest.</p>
 </section>
 </main>
 ''' + FOOT + '\n</body>\n</html>\n'
