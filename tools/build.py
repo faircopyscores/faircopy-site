@@ -119,6 +119,16 @@ def faq_ld(pairs):
     return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pairs]}
 
+# Cache-busting for the tool's scripts: one short hash of all three, added to every reference.
+import hashlib
+_JS = os.path.join(os.path.dirname(__file__), '..', 'public', 'js')
+_norm = lambda t: re.sub(r"\.mjs\?v=\w+", '.mjs', t)
+JSV = hashlib.sha1(''.join(_norm(open(os.path.join(_JS, f'tp-{m}.mjs'), encoding='utf-8').read()) for m in ('app', 'pdf', 'extract')).encode()).hexdigest()[:8]
+for _m in ('app', 'pdf', 'extract'):
+    _f = os.path.join(_JS, f'tp-{_m}.mjs'); _t = open(_f, encoding='utf-8').read()
+    _n = re.sub(r"'\./tp-(\w+)\.mjs(\?v=\w+)?'", lambda m: f"'./tp-{m.group(1)}.mjs?v={JSV}'", _t)
+    if _n != _t: open(_f, 'w', encoding='utf-8').write(_n)
+
 def head(title, desc, path, og, extra_head='', body_class=''):
     bc = f' class="{body_class}"' if body_class else ''
     return f'''<!doctype html>
@@ -568,7 +578,7 @@ def tool():
               'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'publisher': {'@id': SITE + '/#org'}}) + ld(crumbs_ld([('Title page generator', url)]))
     styles = ''.join(f'<label><input type="radio" name="tp-style" value="{t["slug"][4:]}"{" checked" if i == 0 else ""}><span>{t["name"]}<small>{t["tag"]}</small></span></label>' for i, t in enumerate(TEMPLATES))
     demo = 'Flutes 1.2\nOboes 1.2\nClarinets 1.2 in B♭\nBassoons 1.2\n\nHorns 1.2 in F\nTrumpets 1.2 in B♭\nTrombones 1.2\nTuba\n\nTimpani\nPercussion\nHarp\n\n1st Violins\n2nd Violins\nViolas\nCellos\nBasses'
-    pre = ''.join(f'<link rel="modulepreload" href="/js/{m}.mjs">' for m in ('tp-app', 'tp-pdf', 'tp-extract')) + ''.join(f'<link rel="preload" href="/fonts/pdf/ravel-{k}.woff2" as="font" type="font/woff2" crossorigin>' for k in ('display', 'text', 'italic')) + '\n'
+    pre = ''.join(f'<link rel="modulepreload" href="/js/{m}.mjs?v={JSV}">' for m in ('tp-app', 'tp-pdf', 'tp-extract')) + ''.join(f'<link rel="preload" href="/fonts/pdf/ravel-{k}.woff2" as="font" type="font/woff2" crossorigin>' for k in ('display', 'text', 'italic')) + '\n'
     return head('Free Score Title Page Generator (PDF) | Fair Copy', desc, url, '/og/fair-copy.png', lds + pre) + f'''
 <main id="main">
 <div class="wrap" style="padding-top:48px">
@@ -631,7 +641,7 @@ def tool():
   </div>
 </section>
 </main>
-''' + foot() + '<script type="module" src="/js/tp-app.mjs"></script>\n</body>\n</html>\n'
+''' + foot() + f'<script type="module" src="/js/tp-app.mjs?v={JSV}"></script>\n</body>\n</html>\n'
 
 def notfound():
     return head('Page not found | Fair Copy', 'This page could not be found.', '/404.html', '/og/fair-copy.png').replace('index, follow, max-image-preview:large', 'noindex') + '''

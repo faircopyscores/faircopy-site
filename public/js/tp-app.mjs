@@ -1,6 +1,6 @@
 // Title page generator: everything runs in the browser. The score never leaves the device.
-import { extract } from './tp-extract.mjs';
-import { makePdf, layout, STYLES } from './tp-pdf.mjs';
+import { extract } from './tp-extract.mjs?v=1047c9fa';
+import { makePdf, layout, STYLES } from './tp-pdf.mjs?v=1047c9fa';
 const $ = id => document.getElementById(id);
 const status = (m, bad) => { const s = $('tp-status'); s.textContent = m; s.style.color = bad ? '#8a1f11' : ''; };
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
