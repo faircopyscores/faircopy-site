@@ -146,6 +146,8 @@ def head(title, desc, path, og, extra_head='', body_class=''):
 <link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
 {extra_head}<style>{CSS}</style>
+<script type="speculationrules">{{"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/samples/*"}}}},{{"not":{{"href_matches":"*.pdf"}}}}]}},"eagerness":"moderate"}}]}}</script>
+<script>if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'))){{const d=new Set,t={{}};const g=a=>{{if(d.has(a.href))return;d.add(a.href);fetch(a.href,{{credentials:'same-origin',priority:'low'}}).catch(()=>{{}})}};const f=e=>{{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||/\\.pdf$/.test(a.pathname)||a.pathname===location.pathname)return null;return a}};addEventListener('mouseover',e=>{{const a=f(e);if(a)t[a.href]=setTimeout(()=>g(a),65)}},{{passive:true}});addEventListener('mouseout',e=>{{const a=f(e);if(a)clearTimeout(t[a.href])}},{{passive:true}});addEventListener('touchstart',e=>{{const a=f(e);if(a)g(a)}},{{passive:true}})}}</script>
 </head>
 <body{bc}>
 <a class="skip" href="#main">Skip to content</a>
@@ -566,7 +568,8 @@ def tool():
               'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'publisher': {'@id': SITE + '/#org'}}) + ld(crumbs_ld([('Title page generator', url)]))
     styles = ''.join(f'<label><input type="radio" name="tp-style" value="{t["slug"][4:]}"{" checked" if i == 0 else ""}><span>{t["name"]}<small>{t["tag"]}</small></span></label>' for i, t in enumerate(TEMPLATES))
     demo = 'Flutes 1.2\nOboes 1.2\nClarinets 1.2 in B♭\nBassoons 1.2\n\nHorns 1.2 in F\nTrumpets 1.2 in B♭\nTrombones 1.2\nTuba\n\nTimpani\nPercussion\nHarp\n\n1st Violins\n2nd Violins\nViolas\nCellos\nBasses'
-    return head('Free Score Title Page Generator (PDF) | Fair Copy', desc, url, '/og/fair-copy.png', lds) + f'''
+    pre = ''.join(f'<link rel="modulepreload" href="/js/{m}.mjs">' for m in ('tp-app', 'tp-pdf', 'tp-extract')) + ''.join(f'<link rel="preload" href="/fonts/pdf/ravel-{k}.woff2" as="font" type="font/woff2" crossorigin>' for k in ('display', 'text', 'italic')) + '\n'
+    return head('Free Score Title Page Generator (PDF) | Fair Copy', desc, url, '/og/fair-copy.png', lds + pre) + f'''
 <main id="main">
 <div class="wrap" style="padding-top:48px">
   <div class="caps">Free tool</div>
@@ -604,7 +607,7 @@ def tool():
       <figure><canvas id="tp-c1" width="396" height="612" aria-label="Preview of the title page"></canvas><figcaption>Title page</figcaption></figure>
       <figure><canvas id="tp-c2" width="396" height="612" aria-label="Preview of the instrumentation page"></canvas><figcaption>Instrumentation</figcaption></figure>
     </div>
-    <div class="actions"><button class="btn btn-solid" id="tp-download" type="button" disabled style="flex:1 1 100%">Download the PDF · free</button></div>
+    <div class="actions"><button class="btn btn-solid" id="tp-download" type="button" style="flex:1 1 100%">Download the PDF · free</button></div>
     <p class="micro">Two pages, print-ready. Add them to the front of your score.</p>
   </div>
 </section>

@@ -1,6 +1,6 @@
 // Title page generator: everything runs in the browser. The score never leaves the device.
 import { extract } from './tp-extract.mjs';
-import { makePdf, STYLES } from './tp-pdf.mjs';
+import { makePdf, layout, STYLES } from './tp-pdf.mjs';
 const $ = id => document.getElementById(id);
 const status = (m, bad) => { const s = $('tp-status'); s.textContent = m; s.style.color = bad ? '#8a1f11' : ''; };
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -29,23 +29,45 @@ function read() {
     },
   };
 }
-let bytes = null, run = 0;
-async function generate() {
-  const mine = ++run; const { style, paper, data } = read();
-  try {
-    const [{ PDFLib, fontkit }, fonts] = await Promise.all([loadLibs(), fontsFor(style)]);
-    const out = await makePdf({ PDFLib, fontkit, fonts, style, paper, data });
-    if (mine !== run) return; bytes = out; $('tp-download').disabled = false;
-    const lib = await loadPdfjs(); const doc = await lib.getDocument({ data: out.slice() }).promise;
-    for (let i = 1; i <= 2; i++) {
-      const page = await doc.getPage(i); const c = $('tp-c' + i); const box = c.parentElement.clientWidth || 400;
-      const vp1 = page.getViewport({ scale: 1 }); const scale = Math.min(2.5, (box * (window.devicePixelRatio || 1)) / vp1.width); const vp = page.getViewport({ scale });
-      if (mine !== run) return; c.width = vp.width; c.height = vp.height; await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-    }
-    status('Preview updated. ' + STYLES[style].nm + ' style.');
-  } catch (e) { console.error(e); status('Something went wrong making the PDF. Please try again.', true); }
+// Live preview: the same layout drawn straight onto two canvases with web fonts. No PDF is made until Download.
+const faces = {};
+function webFonts(style) {
+  if (!faces[style]) faces[style] = Promise.all(['display', 'text', 'italic'].map(k => {
+    const ff = new FontFace(`fc-${style}-${k}`, `url(/fonts/pdf/${style}-${k}.woff2) format("woff2")`);
+    return ff.load().then(f => document.fonts.add(f));
+  }));
+  return faces[style];
 }
-let timer; const later = () => { clearTimeout(timer); timer = setTimeout(generate, 350); };
+const ctxW = document.createElement('canvas').getContext('2d'); const widths = {};
+function charW(fam, ch) { const m = widths[fam] || (widths[fam] = {}); if (m[ch] === undefined) { ctxW.font = `100px "${fam}"`; m[ch] = ctxW.measureText(ch).width / 100; } return m[ch]; }
+function draw() {
+  const { style, paper, data } = read(); const cv = [$('tp-c1'), $('tp-c2')]; let ci = -1, c, k;
+  const fam = f => `fc-${style}-${f}`; const ink = '#1b1a17';
+  const R = {
+    page(w, h) {
+      const el = cv[++ci]; const box = el.parentElement.clientWidth || 400; k = Math.min(3, box * (window.devicePixelRatio || 1) / w);
+      el.width = Math.round(w * k); el.height = Math.round(h * k); c = el.getContext('2d');
+      c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = ink; c.strokeStyle = ink; c.lineCap = 'butt';
+    },
+    has: () => true,
+    width: (f, s, size) => { let w = 0; for (const ch of s) w += charW(fam(f), ch); return w * size; },
+    text(f, s, x, t, size, tr) { c.font = `${size}px "${fam(f)}"`; for (const ch of s) { c.fillText(ch, x, t); x += charW(fam(f), ch) * size + tr; } },
+    flat(x, t, u, lw) { c.save(); c.translate(x, t); c.scale(u, u); c.lineWidth = lw / u; c.beginPath(); c.moveTo(6, -78); c.lineTo(6, 0); c.bezierCurveTo(22, -8, 36, -20, 36, -32); c.bezierCurveTo(36, -46, 18, -46, 6, -30); c.stroke(); c.restore(); },
+    line(x0, x1, t, th) { c.lineWidth = th; c.beginPath(); c.moveTo(x0, t); c.lineTo(x1, t); c.stroke(); },
+    loz(x, t, r, w) { c.fillStyle = w ? '#fff' : ink; c.beginPath(); c.moveTo(x, t - r); c.lineTo(x + r, t); c.lineTo(x, t + r); c.lineTo(x - r, t); c.closePath(); c.fill(); c.fillStyle = ink; },
+    rect(x, t, w, h, lw) { c.lineWidth = lw; c.strokeRect(x, t, w, h); },
+  };
+  layout(R, style, paper, data);
+}
+let frame = 0, ready = 0;
+function preview() {
+  const want = read().style;
+  webFonts(want).then(() => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; draw(); if (!ready++) status(''); }); })
+    .catch(() => status('Could not load the fonts. Please reload the page.', true));
+}
+const later = preview;
+// The PDF libraries (1.3 MB) load only when someone is about to download, and are warmed as soon as they interact.
+let warmed = false; const warm = () => { if (warmed) return; warmed = true; const go = () => { loadLibs(); fontsFor(read().style); }; (window.requestIdleCallback || setTimeout)(go, { timeout: 1500 }); };
 async function readScore(file) {
   if (!file) return;
   if (file.type && file.type !== 'application/pdf') return status('That file is not a PDF.', true);
@@ -67,17 +89,29 @@ async function readScore(file) {
     $('tp-org').value = r.org || ''; $('tp-prog').value = r.programme || '';
     if (best.n) $('tp-instr').value = r.instruments.join('\n');
     status(`Found the title${best.n ? ' and ' + best.n + ' instruments' : ''}. Check the fields, then download.`);
-    generate();
+    preview(); warm();
   } catch (e) { console.error(e); status('We could not read that PDF. Fill in the fields by hand.', true); }
 }
 const drop = $('tp-drop'), file = $('tp-file');
 file.addEventListener('change', () => readScore(file.files[0]));
-['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); loadPdfjs(); }));
+['pointerenter', 'focusin', 'touchstart'].forEach(ev => drop.addEventListener(ev, () => loadPdfjs(), { once: true, passive: true }));
 ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', e => readScore(e.dataTransfer.files[0]));
-document.querySelectorAll('#tp-form input, #tp-form textarea, #tp-form select').forEach(el => { if (el !== file) el.addEventListener(el.type === 'radio' || el.tagName === 'SELECT' ? 'change' : 'input', later); });
-$('tp-download').addEventListener('click', () => {
-  if (!bytes) return; const a = document.createElement('a'); const name = ($('tp-title').value.replace(/\s+/g, ' ').trim() || 'Score').replace(/[^\w !&'()-]/g, '');
-  a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })); a.download = `${name} - Front Matter.pdf`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+document.querySelectorAll('#tp-form input, #tp-form textarea, #tp-form select').forEach(el => { if (el !== file) el.addEventListener(el.type === 'radio' || el.tagName === 'SELECT' ? 'change' : 'input', () => { later(); warm(); }); });
+document.querySelectorAll('input[name=tp-style]').forEach(el => el.parentElement.addEventListener('pointerenter', () => webFonts(el.value), { passive: true }));
+const dl = $('tp-download'); ['pointerenter', 'focus', 'touchstart'].forEach(ev => dl.addEventListener(ev, warm, { passive: true }));
+addEventListener('resize', () => preview(), { passive: true });
+dl.disabled = false;
+dl.addEventListener('click', async () => {
+  const { style, paper, data } = read(); const label = dl.textContent; dl.disabled = true; dl.textContent = 'Making your PDF…';
+  try {
+    const [{ PDFLib, fontkit }, fonts] = await Promise.all([loadLibs(), fontsFor(style)]);
+    const bytes = await makePdf({ PDFLib, fontkit, fonts, style, paper, data });
+    const a = document.createElement('a'); const name = ($('tp-title').value.replace(/\s+/g, ' ').trim() || 'Score').replace(/[^\w !&'()-]/g, '');
+    a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })); a.download = `${name} - Front Matter.pdf`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    status(STYLES[style].nm + ' style PDF downloaded.');
+  } catch (e) { console.error(e); status('Something went wrong making the PDF. Please try again.', true); }
+  dl.disabled = false; dl.textContent = label;
 });
-generate();
+preview();
