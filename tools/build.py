@@ -8,7 +8,7 @@ import os, html
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
 SITE = 'https://faircopyscores.com'
-CONTACT = 'hello@faircopyscores.com'
+CONTACT = 'faircopyscores@gmail.com'
 CSS_V = '4'
 
 PRICE = '$29.99'
