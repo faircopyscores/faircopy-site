@@ -177,7 +177,7 @@ def home():
     <div><dt>Studio-ready titling</dt><dd>Every score and part is titled and page-numbered the way scoring stages and orchestra librarians expect, so players find their place at a glance.</dd></div>
     <div><dt>Custom lines</dt><dd>Lines for the techniques and transitions that come up in modern music, built in and ready to drop on the page.</dd></div>
     <div><dt>Print-ready</dt><dd>Ready to print yourself or send straight to the orchestra librarian.</dd></div>
-    <div><dt>US and UK/EU sizes</dt><dd>Every template comes formatted for both: US paper (11 × 17 in score, 9 × 12 in parts) and UK/EU paper.</dd></div>
+    <div><dt>US and UK/EU sizes</dt><dd>Every template comes formatted for both: US paper (11 × 17 in score, 9 × 12 in parts) and UK/EU paper (A3 score, A4 parts).</dd></div>
     <div><dt>Full score and 24 parts</dt><dd>Mirrored score margins; titles and spacing set for every part.</dd></div>
     <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves, strings.</dd></div>
     <div><dt>One place to type</dt><dd>Title, composer, show and version all read from File › Info.</dd></div>
@@ -222,7 +222,7 @@ def product(t):
     <a class="btn" href="/#set">Or all three for {BUNDLE["price"]}</a>
     <ul class="spec">
       <li>For Sibelius, Mac and Windows</li>
-      <li>Full score and 24 parts, in US (11 × 17 / 9 × 12 in) and UK/EU sizes</li>
+      <li>Full score and 24 parts, in US (11 × 17 / 9 × 12 in) and UK/EU (A3 / A4) sizes</li>
       <li>Studio-ready titles and page numbering on score and parts</li>
       <li>Custom lines for modern techniques, built in</li>
       <li>Print-ready: print it yourself or send it to the librarian</li>
