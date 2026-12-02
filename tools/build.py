@@ -62,12 +62,12 @@ COMMON_SPEC = [
     'Custom lines for modern techniques, built in',
     'Score and part formatting in US (11 × 17 and 9 × 12) and UK/EU (A3 and A4) sizes',
     'Ready to print yourself or send to the librarian',
-    'Type the title, composer, and show once, in File › Info',
+    'Enter your score info once, in File › Info',
 ]
 
 FAQ = [
     ('What do I get?', 'The Sibelius files for the full score, with part formatting built in, in US sizes (11 × 17 score, 9 × 12 parts) and UK/EU sizes (A3 score, A4 parts). You also get PDFs showing how the score and parts print, and a short read-me.'),
-    ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show, and version. The score and the parts update together.'),
+    ('How do I put in my title and credits?', 'Open File › Info in Sibelius and type the title, composer, arranger, show, and version. The score and the parts update together.'),
     ('Are the parts ready to print?', 'The part formatting is: titles, headers, page numbers, and tacet pages all match the score. The score itself is condensed, with pairs of winds and brass sharing a staff, so you separate those into individual players when you make the parts. For any instrument you add, copy the layout from one of the existing parts and it will match perfectly. The read-me shows how.'),
     ('Can I change the instrumentation?', 'Yes. It is an ordinary Sibelius score, so you can hide the staves you don’t need or add instruments in the usual way. To make a new instrument’s part match, copy the layout from one of the existing parts.'),
     ('How do I buy and get the files?', None),
@@ -343,7 +343,7 @@ def home():
     <div><dt>US and UK/EU sizes</dt><dd>11 × 17 score and 9 × 12 parts for the US. A3 score and A4 parts for the UK and Europe.</dd></div>
     <div><dt>Score and parts that match</dt><dd>Parts carry the same titles, headers, and house style as the score, with tacet pages ready.</dd></div>
     <div><dt>Full orchestra</dt><dd>Triple winds, full brass, percussion, harp, organ, choir, and strings. Use what you need and hide the rest.</dd></div>
-    <div><dt>One place to type</dt><dd>Type the title, composer, and show once, and every page updates.</dd></div>
+    <div><dt>Enter your score info once</dt><dd>Type the title, composer, arranger, show, and version once, and every page updates.</dd></div>
     <div><dt>A complete house style</dt><dd>Text, tempos, rehearsal marks, dynamics, and chord symbols, all designed to match.</dd></div>
   </dl>
   </div>
@@ -356,7 +356,7 @@ def home():
   </div>
   <div class="three">
     <div><div class="num">1</div><h3>Open the template</h3><p>Choose the US or A3/A4 file and open it in Sibelius. The full orchestra is set up and waiting.</p></div>
-    <div><div class="num">2</div><h3>Type your title once</h3><p>Fill in File › Info, and the title block, headers, and footers update on the score and every part.</p></div>
+    <div><div class="num">2</div><h3>Enter your score info once</h3><p>Type the title, composer, arranger, show, and version in File › Info. The title block, headers, and footers update on the score and every part.</p></div>
     <div><div class="num">3</div><h3>Write, then print</h3><p>Write your music, then print the set yourself or send the PDFs to the librarian.</p></div>
   </div>
 </section>
