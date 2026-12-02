@@ -1,7 +1,7 @@
 # faircopyscores.com
 
 Fair Copy: orchestral Sibelius templates.
-Hosted on GitHub Pages; every push to `main` deploys automatically (.github/workflows/pages.yml).
+Hosted on GitHub Pages (github.com/faircopyscores/faircopy-site); every push to `main` deploys automatically (.github/workflows/pages.yml).
 
 ## Layout
 - `public/` the live site (GitHub Pages publishes this folder)
