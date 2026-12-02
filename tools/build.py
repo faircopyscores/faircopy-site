@@ -29,18 +29,18 @@ TEMPLATES = [
         'title_font': 'Victorian engraved capitals', 'tempo_font': 'French-house serif', 'layouts': '1',
     },
     {
-        'slug': 'the-korngold', 'no': 'No. 2', 'name': 'The Korngold',
-        'short': 'Bold Times, condensed instrument names, nothing in the way. The studio and session classic, readable from the back desk.',
-        'lede': 'Bold Times and condensed instrument names: the plain, fast-reading page of the scoring stage.',
-        'best': 'Film sessions and pops concerts',
-        'title_font': 'Bold Times', 'tempo_font': 'Bold Times', 'layouts': '1',
-    },
-    {
-        'slug': 'the-shostakovich', 'no': 'No. 3', 'name': 'The Shostakovich',
+        'slug': 'the-shostakovich', 'no': 'No. 2', 'name': 'The Shostakovich',
         'short': 'Wide-tracked Futura capitals, bold Bodoni tempos, circled rehearsal numbers. Eight title-block layouts, so nothing needs nudging.',
         'lede': 'Wide-tracked Futura capitals, bold Bodoni tempos and circled rehearsal numbers, with eight title-block layouts.',
         'best': 'Contemporary, film and games',
         'title_font': 'Wide-tracked Futura', 'tempo_font': 'Bold Bodoni', 'layouts': '8',
+    },
+    {
+        'slug': 'the-korngold', 'no': 'No. 3', 'name': 'The Korngold',
+        'short': 'Bold Times, condensed instrument names, nothing in the way. The studio and session classic, readable from the back desk.',
+        'lede': 'Bold Times and condensed instrument names: the plain, fast-reading page of the scoring stage.',
+        'best': 'Film sessions and pops concerts',
+        'title_font': 'Bold Times', 'tempo_font': 'Bold Times', 'layouts': '1',
     },
 ]
 
@@ -176,6 +176,7 @@ def home():
   <dl class="facts">
     <div><dt>Studio-ready titling</dt><dd>Every score and part is titled and page-numbered the way scoring stages and orchestra librarians expect, so players find their place at a glance.</dd></div>
     <div><dt>Custom lines</dt><dd>Lines for the techniques and transitions that come up in modern music, built in and ready to drop on the page.</dd></div>
+    <div><dt>Print-ready</dt><dd>Ready to print yourself or send straight to the orchestra librarian.</dd></div>
     <div><dt>Full score</dt><dd>Tabloid, 11 × 17 in, mirrored margins.</dd></div>
     <div><dt>24 parts</dt><dd>9 × 12 in, titles and spacing set for each.</dd></div>
     <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves, strings.</dd></div>
@@ -224,6 +225,7 @@ def product(t):
       <li>Full score, 11 × 17 in, and 24 parts, 9 × 12 in</li>
       <li>Studio-ready titles and page numbering on score and parts</li>
       <li>Custom lines for modern techniques, built in</li>
+      <li>Print-ready: print it yourself or send it to the librarian</li>
       <li>Title, composer and show typed once in File › Info</li>
       <li>Best for: {t["best"]}</li>
     </ul>
