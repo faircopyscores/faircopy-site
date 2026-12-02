@@ -9,7 +9,7 @@ GUIDES = [
         'title': 'Orchestral score order: how to list the instruments in a full score',
         'seo_title': 'Orchestral Score Order: Instrument Order in a Full Score',
         'desc': 'The standard order of instruments in an orchestral score, from piccolo to double bass, including where saxophones, harp, piano, choir, and soloists go.',
-        'lede': 'Every conductor reads a full score from the top down in the same order. Put the instruments where they expect them and they will find every entry at a glance.',
+        'lede': 'Every conductor reads a full score in the same order, from the top down. Put each instrument where they expect it, and they will find every entry at a glance.',
         'body': '''
 <h2>The four families, top to bottom</h2>
 <p>A full score is arranged in families, always in this order:</p>
@@ -90,7 +90,7 @@ GUIDES = [
         'title': 'How to format orchestral parts that players can read',
         'seo_title': 'How to Format Orchestral Parts: A Checklist',
         'desc': 'A checklist for professional orchestral parts: paper size, headers and page numbers, page turns, multirests, cues, rehearsal marks, tacet pages, and printing.',
-        'lede': 'Players never see the score. The part is the whole of your piece as far as they are concerned, and it has to work at sight, under a stand light, with a page turn coming.',
+        'lede': 'Players never see the score. As far as they are concerned, the part is the piece, and it has to work at sight, under a stand light, with a page turn coming.',
         'body': '''
 <h2>1. Paper size</h2>
 <p>In the US, orchestral parts are usually printed on 9 × 12 in paper. Larger 10 × 13 in is also used, especially in theatre. In the UK and Europe, parts are usually A4, and some publishers use the larger B4. Letter paper (8.5 × 11 in) works for small ensembles but feels cramped for orchestral parts. See <a href="/guides/a3-vs-tabloid-paper-size-scores/">A3 vs tabloid</a> for score sizes.</p>
@@ -106,7 +106,7 @@ GUIDES = [
 <p>Combine empty bars into multirests and show the number clearly. Break multirests at every rehearsal mark, double barline, key or time signature change, and tempo change, so a player counting forty bars can check their place along the way.</p>
 
 <h2>5. Cues</h2>
-<p>After a long rest, add a small cue of something the player will clearly hear, usually the last two to four bars before they come in, labelled with the instrument. Cues stop wrong entries, and they make a conductor's life far easier in rehearsal.</p>
+<p>After a long rest, add a small cue of something the player will clearly hear, usually the last two to four bars before they come in, labelled with the instrument. Cues prevent wrong entries and save time in rehearsal.</p>
 
 <h2>6. Rehearsal marks and bar numbers</h2>
 <p>Use large, boxed or circled rehearsal letters or numbers that match the score exactly. Number the first bar of every system at least; studio parts often number every bar.</p>
@@ -115,17 +115,17 @@ GUIDES = [
 <p>Tempo changes, metronome marks, and instructions like "mute" or "change to piccolo" belong above the staff, early enough to act on. Give instrument changes at least a few bars, and repeat the change at the entry: "Piccolo" over the first note.</p>
 
 <h2>8. Tacet pages</h2>
-<p>If a player does not play in a movement or a cue, give them a page that says so: the title, and "TACET" in large letters. That way the book stays in order and nobody wonders whether a page is missing.</p>
+<p>If a player does not play in a movement or a cue, give them a page that says so: the title, and "TACET" in large letters. The folder stays in order, and nobody wonders whether a page is missing.</p>
 
 <h2>9. Staff size and spacing</h2>
 <p>Parts use a larger staff than scores, because they are read from further away. A staff of around 7 mm is common for orchestral parts. Leave room between systems for dynamics and markings, and keep the number of systems per page even from page to page.</p>
 
 <h2>10. Proof, then print</h2>
-<p>Play through each part against the score, or at least check every entry, rest count, key change, and dynamic. Print a test page at full size and put it on a music stand: what looks fine on screen often turns out too small in the hall.</p>
+<p>Play through each part against the score, or at least check every entry, rest count, key change, and dynamic. Print a test page at full size and put it on a music stand: what looks fine on screen is often too small on the stand.</p>
 
 <div class="callout">
 <h2>Parts that are already set up</h2>
-<p>Every Fair Copy template comes with 24 parts already laid out this way: titles, running headers, page numbers, tacet pages, and the right paper sizes for the US and UK/EU.</p>
+<p>Every Fair Copy template comes with 24 parts laid out this way: titles, running headers, page numbers, tacet pages, and the right paper sizes for the US and UK/EU.</p>
 <div class="actions"><a class="btn btn-solid" href="/#templates">See the templates</a></div>
 </div>
 ''',
@@ -137,7 +137,7 @@ GUIDES = [
         'title': 'A3 vs tabloid: paper sizes for scores and parts',
         'seo_title': 'A3 vs Tabloid (11×17): Paper Sizes for Scores and Parts',
         'desc': 'A3 vs tabloid (11 × 17 in) and A4 vs 9 × 12 in for orchestral scores and parts: exact sizes, which to use where, and how to print one on the other.',
-        'lede': 'American and European orchestras use different paper. If your score is going overseas, or coming back, here is what the sizes are and how to make them fit.',
+        'lede': 'American and European orchestras print on different paper. If your score is crossing the Atlantic in either direction, here are the sizes and how to make them fit.',
         'body': '''
 <h2>The four sizes at a glance</h2>
 <div class="compare" style="margin-top:20px"><table>
@@ -163,7 +163,7 @@ GUIDES = [
 {fig:the-shostakovich:score:A tabloid full score. The same layout exists as an A3 file in every Fair Copy template.}
 
 <h2>Sending scores abroad</h2>
-<p>If you send PDFs to a European orchestra, send A3 and A4 versions, or check that the librarian is happy to print your US sizes scaled. Many will print tabloid scores on A3 without complaint, but parts printed at 92% make for an unhappy section.</p>
+<p>If you send PDFs to a European orchestra, send A3 and A4 versions, or check that the librarian is happy to print your US sizes scaled. Most will print a tabloid score on A3 without complaint, but parts shrunk to 92% make for an unhappy section.</p>
 
 <div class="callout">
 <h2>Both sizes, already done</h2>
