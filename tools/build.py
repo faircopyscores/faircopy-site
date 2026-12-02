@@ -70,7 +70,7 @@ FAQ = [
     ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show and version once. The score and all 24 parts update together.'),
     ('Can I change the instrumentation?', 'Yes. It is a normal Sibelius score: hide the staves you don’t need, or add instruments the usual way. Every part already has its own title block and tacet page.'),
     ('How do I buy and get the files?', 'Press Buy and send the pre-filled email. We reply with a secure payment link, and your files arrive by email once it is paid.'),
-    ('Which fonts do I need?', 'Each download includes the free Norfolk music fonts (an engraved-style set built for Sibelius, shared under the SIL Open Font License) and any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a> and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the samples.'),
+    ('Which fonts do I need?', 'Each download includes the free Norfolk music fonts (an engraved-style set built for Sibelius, shared under the SIL Open Font License) and any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a> and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the samples Notation Central takes 10% off Risoluto and Roman Ionic when you buy them together.'),
     ('Which versions of Sibelius does it work with?', 'The templates are made for current Sibelius on Mac and Windows. If you are on an older version, email us before you buy and we will confirm it opens.'),
     ('Does it work with Dorico, Finale or MuseScore?', 'Not yet. These are Sibelius files.'),
     ('Can I see it before I buy?', 'Yes. Each template page has a preview PDF of the score and a few parts, so you can see exactly how your music will look on the page.'),
@@ -373,11 +373,16 @@ m.srcset=b.dataset.srcset;m.src=b.dataset.src;m.alt=b.dataset.alt;m.width=b.data
 document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});});});
 </script>'''
 
+def fonts_total(t):
+    # Notation Central takes 10% off Risoluto and Roman Ionic bought together (applied at checkout).
+    req = {n: p for n, _, p in t['requires']}
+    pair = round((req.get('Risoluto', 0) + req.get('Roman Ionic', 0)) * 0.9, 2)
+    return round(sum(req.values()) - req.get('Risoluto', 0) - req.get('Roman Ionic', 0) + pair, 2)
+
 def requires_inline(t):
     req = t.get('requires')
     links = ', '.join(f'<a class="nw" href="{u}" rel="noopener">{n}</a>' for n, u, _ in req[:-1]) + ' and ' + f'<a class="nw" href="{req[-1][1]}" rel="noopener">{req[-1][0]}</a>'
-    total = sum(p for _, _, p in req)
-    return f'{t["name"]} also needs three fonts from Notation Central, sold separately: {links} <span class="nw">({usd(total)})</span>. The other two need nothing extra.'
+    return f'{t["name"]} also needs three fonts from Notation Central, sold separately: {links} <span class="nw">({usd(fonts_total(t))} with their bundle discount)</span>. The other two need nothing extra.'
 
 def requires_html(t, where='box'):
     req = t.get('requires')
@@ -387,6 +392,7 @@ def requires_html(t, where='box'):
     return f'''<div class="requires" id="fonts" role="note">
       <strong>Fonts sold separately.</strong> {t["name"]} is built around three engraving fonts from Notation Central: {names}. They are not included, and the template will not look right without them. Buy and install them before you open the file.
       <ul>{items}</ul>
+      <p class="requires-deal">Buy Risoluto and Roman Ionic together and Notation Central takes 10% off both at checkout, so all three come to <span class="nw">{usd(fonts_total(t))}</span>.</p>
       <em>Everything else it needs is included or already on your computer.</em>
     </div>'''
 
