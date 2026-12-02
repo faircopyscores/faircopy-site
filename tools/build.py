@@ -210,10 +210,10 @@ def roster(cls=''):
     return f'''<div class="roster {cls}">
   <p class="roster-k">Music written in these templates has been performed by</p>
   <ul><li>New York Philharmonic</li><li>San Francisco Symphony</li><li>BBC Concert Orchestra</li></ul>
-  <p class="roster-more">and by concert and studio orchestras in Los Angeles, London, Nashville and Budapest</p>
+  <p class="roster-more">and by concert and studio orchestras in Los Angeles, London, Nashville and Vienna</p>
 </div>'''
 
-PROOF = 'Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by concert and studio orchestras in Los Angeles, London, Nashville and Budapest.'
+PROOF = 'Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by concert and studio orchestras in Los Angeles, London, Nashville and Vienna.'
 
 def faq_html(pairs, open_first=True):
     return ''.join(f'<details{" open" if i == 0 and open_first else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(pairs))
