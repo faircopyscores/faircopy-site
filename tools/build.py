@@ -28,11 +28,11 @@ TEMPLATES = [
                      ('Risoluto', 'https://www.notationcentral.com/product/risoluto/', 39.99),
                      ('Roman Ionic', 'https://www.notationcentral.com/product/roman-ionic/', 24.99)],
         'tag': 'The concert score',
-        'short': 'Engraved titling capitals and a French-house serif for the tempo marks. Warm, ceremonial, and unmistakably a concert score.',
-        'lede': 'Engraved titling capitals, a French-house serif for the tempo marks, and the generous spacing of a published concert score.',
-        'about': 'The Ravel is the template for the concert hall, drawn from the French engraved editions of the early twentieth century. The title is set in engraved titling capitals, the tempo marks in a French-house serif, and the instrument names in a classic book face. It reads like a published edition, and an orchestra plays it like one.',
+        'short': 'Engraved French capitals and a French-house serif for the tempo marks. Warm, ceremonial, and unmistakably a concert score.',
+        'lede': 'Engraved French capitals, a French-house serif for the tempo marks, and the generous spacing of a published concert score.',
+        'about': 'The Ravel is the template for the concert hall, drawn from the French engraved editions of the early twentieth century. The title is set in engraved French capitals, the tempo marks in a French-house serif, and the instrument names in a classic book face. It reads like a published edition, and an orchestra plays it like one.',
         'best': 'Concert, pops, and holiday programs',
-        'title_font': 'Engraved titling capitals', 'tempo_font': 'French-house serif', 'names': 'Classic serif', 'layouts': '1',
+        'title_font': 'Engraved French capitals', 'tempo_font': 'French-house serif', 'names': 'Classic serif', 'layouts': '1',
         'extra': ['Engraved title capitals and French-house tempo marks', 'Italic bar numbers under every bar of the score'],
     },
     {
@@ -309,7 +309,7 @@ def home():
     <h2 class="h2-italic">Built properly, so you can spend your time writing</h2>
   </div>
   <div class="three">
-    <div><h3>It looks published</h3><p>Titles, tempos, rehearsal marks, and bar numbers are set like an engraved edition, on the score and on every part. A page this finished is taken seriously before a note is played.</p></div>
+    <div><h3>The look of a published edition</h3><p>Every title, tempo mark, rehearsal mark, and bar number is set to the standard of a published edition, on the score and on every part. Musicians know the difference the moment they open the folder.</p></div>
     <div><h3>Everything in its place</h3><p>Titles, tempo marks, rehearsal marks, and page numbers sit exactly where players and conductors expect them, clear and easy to read.</p></div>
     <div><h3>The setup is already done</h3><p>Every style, position, and spacing rule is already set. Skip the layout work and start writing in bar one.</p></div>
   </div>
