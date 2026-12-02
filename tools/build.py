@@ -60,15 +60,16 @@ TEMPLATES = [
 COMMON_SPEC = [
     'Studio-ready titles and page numbers on the score and every part',
     'Custom lines for modern techniques, built in',
-    'Full score and 24 parts, in US (11 × 17 and 9 × 12) and UK/EU (A3 and A4) sizes',
+    'Score and part formatting in US (11 × 17 and 9 × 12) and UK/EU (A3 and A4) sizes',
     'Ready to print yourself or send to the librarian',
     'Type the title, composer, and show once, in File › Info',
 ]
 
 FAQ = [
-    ('What do I get?', 'The Sibelius files for the full score and its 24 parts, in US sizes (11 × 17 score, 9 × 12 parts) and UK/EU sizes (A3 score, A4 parts). You also get PDFs showing how the score and parts print, and a short read-me.'),
-    ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show, and version. The score and all 24 parts update together.'),
-    ('Can I change the instrumentation?', 'Yes. It is an ordinary Sibelius score, so you can hide the staves you don’t need or add instruments in the usual way. Every part already has its own title block and tacet page.'),
+    ('What do I get?', 'The Sibelius files for the full score, with part formatting built in, in US sizes (11 × 17 score, 9 × 12 parts) and UK/EU sizes (A3 score, A4 parts). You also get PDFs showing how the score and parts print, and a short read-me.'),
+    ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show, and version. The score and the parts update together.'),
+    ('Are the parts ready to print?', 'The part formatting is: titles, headers, page numbers, and tacet pages all match the score. The score itself is condensed, with pairs of winds and brass sharing a staff, so you separate those into individual players when you make the parts.'),
+    ('Can I change the instrumentation?', 'Yes. It is an ordinary Sibelius score, so you can hide the staves you don’t need or add instruments in the usual way.'),
     ('How do I buy and get the files?', None),
     ('Which fonts do I need?', 'Every download includes the free Norfolk music fonts, an engraved-style set made for Sibelius, along with any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a>, and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the previews. Notation Central takes 10% off Risoluto and Roman Ionic when you buy them together.'),
     ('Which versions of Sibelius does it work with?', 'The templates are made for the current version of Sibelius on Mac and Windows. If you use an older version, email us before you buy and we will confirm that it opens.'),
@@ -268,7 +269,7 @@ def home():
     th = ''.join(f'<th scope="col"><a href="/templates/{t["slug"]}/">{t["name"]}</a></th>' for t in TEMPLATES)
     trs = ''.join('<tr><th scope="row">' + lab + '</th>' + ''.join(f'<td data-label="{t["name"]}">{t[k]}</td>' for t in TEMPLATES) + '</tr>' for lab, k in rows)
     trs += '<tr class="row-price"><th scope="row">Price</th>' + ''.join(f'<td class="price">{usd(PRICE)}</td>' for t in TEMPLATES) + '</tr>'
-    desc = f'Three Sibelius orchestral templates with studio-ready titles, page numbering and 24 parts. Print-ready in US and A3/A4. {usd(PRICE)} each, or all three for {usd(BUNDLE["price"])}.'
+    desc = f'Three Sibelius orchestral templates with studio-ready titles and page numbering, and parts styled to match. Print-ready in US and A3/A4. {usd(PRICE)} each, or all three for {usd(BUNDLE["price"])}.'
     lds = ld({'@context': 'https://schema.org', '@graph': [ORG,
               {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': BRAND, 'publisher': {'@id': SITE + '/#org'}},
               {'@type': 'ItemList', 'name': 'Sibelius orchestral templates', 'itemListElement': [
@@ -299,7 +300,7 @@ def home():
     <div class="center">
       <div class="caps">Tools for working composers</div>
       <h2 class="h2-italic">Three house styles for the orchestra</h2>
-      <p class="sub">Each is a complete Sibelius score with all 24 parts laid out, titled, and numbered, ready to print on US or A3/A4 paper.</p>
+      <p class="sub">Each is a complete Sibelius score for full orchestra, with titles, page numbers, and a matching style for the parts, ready to print on US or A3/A4 paper.</p>
     </div>
     <div class="grid3">
 {"".join(card(t) for t in TEMPLATES)}    </div>
@@ -340,7 +341,7 @@ def home():
     <div><dt>Custom lines</dt><dd>The lines modern music calls for, built in and ready to use.</dd></div>
     <div><dt>Print-ready</dt><dd>Print it yourself, or send it straight to the orchestra librarian.</dd></div>
     <div><dt>US and UK/EU sizes</dt><dd>11 × 17 score and 9 × 12 parts for the US. A3 score and A4 parts for the UK and Europe.</dd></div>
-    <div><dt>Full score and 24 parts</dt><dd>Every part is titled, spaced, and laid out, with tacet pages ready.</dd></div>
+    <div><dt>Score and parts that match</dt><dd>Parts carry the same titles, headers, and house style as the score, with tacet pages ready.</dd></div>
     <div><dt>Full orchestra</dt><dd>Triple winds, full brass, percussion, harp, organ, choir, and strings. Use what you need and hide the rest.</dd></div>
     <div><dt>One place to type</dt><dd>Type the title, composer, and show once, and every page updates.</dd></div>
     <div><dt>A complete house style</dt><dd>Text, tempos, rehearsal marks, dynamics, and chord symbols, all designed to match.</dd></div>
@@ -354,7 +355,7 @@ def home():
     <h2 class="h2-italic">From download to first rehearsal</h2>
   </div>
   <div class="three">
-    <div><div class="num">1</div><h3>Open the template</h3><p>Choose the US or A3/A4 file and open it in Sibelius. The full orchestra and all 24 parts are waiting.</p></div>
+    <div><div class="num">1</div><h3>Open the template</h3><p>Choose the US or A3/A4 file and open it in Sibelius. The full orchestra is set up and waiting.</p></div>
     <div><div class="num">2</div><h3>Type your title once</h3><p>Fill in File › Info, and the title block, headers, and footers update on the score and every part.</p></div>
     <div><div class="num">3</div><h3>Write, then print</h3><p>Write your music, then print the set yourself or send the PDFs to the librarian.</p></div>
   </div>
@@ -418,7 +419,7 @@ def product(t):
         pw, ph, ws = DIMS[k]
         tb += f'\n      <button type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="Show {lab.lower()}" data-src="{src(t, k)}" data-srcset="{srcset(t, k)}" data-full="{src(t, k, ws[-1])}" data-w="{ws[1]}" data-h="{round(ph * ws[1] / pw)}" data-alt="{t["name"]} Sibelius template, {alt}">{pic(t, k, "", "120px")}</button>'
     spec = ''.join(f'\n      <li>{s}</li>' for s in t['extra'] + COMMON_SPEC + [f'Best for: {t["best"].lower()}'])
-    desc = f'{t["name"]} is {t["tag"].lower()} for Sibelius: an orchestral template with 24 parts, studio-ready titles and page numbering, in US and A3/A4. {usd(PRICE)}.'
+    desc = f'{t["name"]} is {t["tag"].lower()} for Sibelius: an orchestral template with studio-ready titles, page numbering, and matching part formatting, in US and A3/A4. {usd(PRICE)}.'
     sz = '(max-width:900px) 92vw, 680px'
     preload = f'<link rel="preload" as="image" href="{src(t, "score")}" imagesrcset="{srcset(t, "score")}" imagesizes="{sz}" fetchpriority="high">\n'
     faqs = FAQ[:6]
@@ -464,7 +465,7 @@ def product(t):
 <section class="wrap section split">
   <div class="side">
     <h2>The orchestra</h2>
-    <p style="margin:18px 0 0;max-width:360px">A full symphonic line-up, ready to trim. Hide the staves you don’t need; every part already has its own title block and tacet page.</p>
+    <p style="margin:18px 0 0;max-width:360px">A full symphonic line-up, ready to trim. Hide the staves you don’t need. Winds and brass are condensed in the score, so separate them into individual players when you make the parts.</p>
   </div>
   <div class="main-col groups">
     <div><h3>Woodwinds</h3><p>Flutes 1.2, Piccolo 3, Oboes 1.2, English Horn, Clarinets 1.2 in B♭, Bass Clarinet, Bassoons 1.2, Contrabassoon</p></div>
@@ -570,7 +571,7 @@ def guide():
 
   <div class="callout">
     <h2>Or start with all of this already done</h2>
-    <p>Fair Copy templates are complete Sibelius scores with 24 parts, set up exactly this way, in US and A3/A4 sizes. Choose <a href="/templates/{r["slug"]}/">{r["name"]}</a> for the concert hall, <a href="/templates/{s["slug"]}/">{s["name"]}</a> for a modern page, or <a href="/templates/{k["slug"]}/">{k["name"]}</a> for the scoring stage. Each is {usd(PRICE)}, or <a href="/templates/complete-set/">all three for {usd(BUNDLE["price"])}</a>.</p>
+    <p>Fair Copy templates are complete Sibelius scores, with matching part formatting, set up exactly this way, in US and A3/A4 sizes. Choose <a href="/templates/{r["slug"]}/">{r["name"]}</a> for the concert hall, <a href="/templates/{s["slug"]}/">{s["name"]}</a> for a modern page, or <a href="/templates/{k["slug"]}/">{k["name"]}</a> for the scoring stage. Each is {usd(PRICE)}, or <a href="/templates/complete-set/">all three for {usd(BUNDLE["price"])}</a>.</p>
     <div class="actions"><a class="btn btn-solid" href="/#templates">See the templates</a></div>
   </div>
   {more_guides('orchestral-score-template-sibelius')}
@@ -684,7 +685,7 @@ def tool():
 <section class="band">
   <div class="wrap section">
     <div class="center"><div class="caps">Make the rest of the score match</div><h2 class="h2-italic">The title page is the start. The templates do the rest.</h2>
-    <p class="sub">Each style has a matching Sibelius template: a full score and 24 parts, titled, numbered, and ready to print.</p></div>
+    <p class="sub">Each style has a matching Sibelius template: a full score with matching part formatting, titled, numbered, and ready to print.</p></div>
     <div class="grid3">
 {"".join(card(t) for t in TEMPLATES)}    </div>
   </div>

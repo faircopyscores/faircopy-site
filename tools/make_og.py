@@ -22,7 +22,7 @@ def og(out, kicker, title, sub, slug):
     d.multiline_text((70, y + 50), sub, font=font('garamond-italic', 30, 400), fill=INK, spacing=8)
     im.save(out, 'PNG', optimize=True)
 os.makedirs(f'{PUB}/og', exist_ok=True)
-og(f'{PUB}/og/fair-copy.png', 'Sibelius orchestral templates', 'Start from\na fair copy.', 'Score and 24 parts, studio-ready,\nprint-ready in US and A3/A4.', 'the-ravel')
+og(f'{PUB}/og/fair-copy.png', 'Sibelius orchestral templates', 'Start from\na fair copy.', 'Studio-ready scores and parts,\nprint-ready in US and A3/A4.', 'the-ravel')
 for slug, name, sub in [('the-ravel', 'The Ravel', 'The concert score.\nA Sibelius orchestral template.'), ('the-shostakovich', 'The\nShostakovich', 'The modern score.\nA Sibelius orchestral template.'), ('the-korngold', 'The Korngold', 'The studio score.\nA Sibelius orchestral template.')]:
     og(f'{PUB}/og/{slug}.png', 'Fair Copy template', name, sub, slug)
 # App icons and favicon: see make_icons.py

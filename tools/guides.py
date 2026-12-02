@@ -125,7 +125,7 @@ GUIDES = [
 
 <div class="callout">
 <h2>Parts that are already set up</h2>
-<p>Every Fair Copy template comes with 24 parts laid out this way: titles, running headers, page numbers, tacet pages, and the right paper sizes for the US and UK/EU.</p>
+<p>Every Fair Copy template has its part formatting set up this way: titles, running headers, page numbers, tacet pages, and the right paper sizes for the US and UK/EU.</p>
 <div class="actions"><a class="btn btn-solid" href="/#templates">See the templates</a></div>
 </div>
 ''',
