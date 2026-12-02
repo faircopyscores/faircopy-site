@@ -140,7 +140,7 @@ def home():
     <div class="caps">Orchestral templates for Sibelius</div>
     <h1>Start from<br>a fair copy.</h1>
     {ORULE}
-    <p>Full scores and parts, styled and spaced the way a publisher would hand them to an orchestra, with studio-ready titles and page numbering throughout. Open the file, type your title, write music.</p>
+    <p>Present a polished, professional set of score and parts to every ensemble you work with. Styled and spaced the way a publisher would hand them to an orchestra, with studio-ready titles and page numbering throughout.</p>
     <div class="actions">
       <a class="btn btn-solid" href="#templates">See the templates</a>
       <a class="btn" href="#set">All three for {BUNDLE["price"]}</a>
