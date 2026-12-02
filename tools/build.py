@@ -309,7 +309,7 @@ def home():
     <h2 class="h2-italic">Built properly, so you can spend your time writing</h2>
   </div>
   <div class="three">
-    <div><h3>The look of a published edition</h3><p>Every title, tempo mark, rehearsal mark, and bar number is set to the standard of a published edition, on the score and on every part. First impressions are made before a single note is played.</p></div>
+    <div><h3>Publication-quality layout</h3><p>Every title, tempo mark, rehearsal mark, and bar number is set to the standard of a published edition, on the score and on every part. First impressions are made before a single note is played.</p></div>
     <div><h3>Everything in its place</h3><p>Titles, tempo marks, rehearsal marks, and page numbers sit exactly where players and conductors expect them, clear and easy to read.</p></div>
     <div><h3>The setup is already done</h3><p>Every style, position, and spacing rule is already set. Skip the layout work and start writing in bar one.</p></div>
   </div>
