@@ -205,6 +205,13 @@ def foot():
 '''
 
 ORULE = '<div class="orule" aria-hidden="true"><span></span><i></i><span></span></div>'
+def roster(cls=''):
+    return f'''<div class="roster {cls}">
+  <p class="roster-k">Music written in these templates has been performed by</p>
+  <ul><li>New York Philharmonic</li><li>San Francisco Symphony</li><li>BBC Concert Orchestra</li></ul>
+  <p class="roster-more">and by concert and studio orchestras in Los Angeles, London, Nashville and Budapest</p>
+</div>'''
+
 PROOF = 'Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by concert and studio orchestras in Los Angeles, London, Nashville and Budapest.'
 
 def faq_html(pairs, open_first=True):
@@ -234,7 +241,7 @@ def card(t):
           <div class="caps" style="font-size:13px">{t["no"]} · <span class="tag" style="letter-spacing:.02em;text-transform:none;font-size:16px">{t["tag"]}</span></div>
           <h3><a href="{u}">{t["name"]}</a></h3>
           <p>{t["short"]}</p>
-          {'<p class="note-fonts">Needs three fonts sold separately. <a href="' + u + '#fonts">Which fonts?</a></p>' if t.get('requires') else ''}
+          {'<p class="note-fonts"><a href="' + u + '#fonts">Needs three fonts, sold separately →</a></p>' if t.get('requires') else ''}
           <div class="card-foot"><span class="price">{usd(PRICE)}</span><a href="{u}">See the pages</a></div>
         </div>
       </article>
@@ -248,8 +255,8 @@ def home():
     preload = f'<link rel="preload" as="image" href="{src(TEMPLATES[0], "score")}" imagesrcset="{srcset(TEMPLATES[0], "score")}" imagesizes="{sz}" fetchpriority="high">\n'
     rows = [('Title', 'title_font'), ('Tempo marks', 'tempo_font'), ('Instrument names', 'names'), ('Title layouts', 'layouts'), ('Best for', 'best')]
     th = ''.join(f'<th scope="col"><a href="/templates/{t["slug"]}/">{t["name"]}</a></th>' for t in TEMPLATES)
-    trs = ''.join('<tr><th scope="row">' + lab + '</th>' + ''.join(f'<td>{t[k]}</td>' for t in TEMPLATES) + '</tr>' for lab, k in rows)
-    trs += '<tr><th scope="row">Price</th>' + ''.join(f'<td class="price">{usd(PRICE)}</td>' for t in TEMPLATES) + '</tr>'
+    trs = ''.join('<tr><th scope="row">' + lab + '</th>' + ''.join(f'<td data-label="{t["name"]}">{t[k]}</td>' for t in TEMPLATES) + '</tr>' for lab, k in rows)
+    trs += '<tr class="row-price"><th scope="row">Price</th>' + ''.join(f'<td class="price">{usd(PRICE)}</td>' for t in TEMPLATES) + '</tr>'
     desc = f'Three Sibelius orchestral templates with studio-ready titles, page numbering and 24 parts. Print-ready in US and A3/A4. {usd(PRICE)} each, or all three for {usd(BUNDLE["price"])}.'
     lds = ld({'@context': 'https://schema.org', '@graph': [ORG,
               {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': BRAND, 'publisher': {'@id': SITE + '/#org'}},
@@ -274,7 +281,7 @@ def home():
   </div>
 </section>
 
-<div class="wrap proof">Performed by <b>New York Philharmonic</b> · <b>San Francisco Symphony</b> · <b>BBC Concert Orchestra</b> · and orchestras in <b>Los Angeles</b>, <b>London</b>, <b>Nashville</b> and <b>Budapest</b></div>
+<div class="wrap proof">{roster()}</div>
 
 <section id="templates" class="band">
   <div class="wrap section">
@@ -342,10 +349,6 @@ def home():
   </div>
 </section>
 
-<section id="about" class="band quote">
-  <div class="caps">Heard in concert</div>
-  <p>{PROOF}</p>
-</section>
 
 <section class="wrap section split">
   <div class="side"><h2>Questions</h2><p style="margin:18px 0 0"><a href="/faq/">Read all the questions</a></p></div>
@@ -371,9 +374,9 @@ document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('
 
 def requires_inline(t):
     req = t.get('requires')
-    links = ', '.join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u, _ in req[:-1]) + ' and ' + f'<a href="{req[-1][1]}" rel="noopener">{req[-1][0]}</a>'
+    links = ', '.join(f'<a class="nw" href="{u}" rel="noopener">{n}</a>' for n, u, _ in req[:-1]) + ' and ' + f'<a class="nw" href="{req[-1][1]}" rel="noopener">{req[-1][0]}</a>'
     total = sum(p for _, _, p in req)
-    return f'{t["name"]} needs three fonts you buy separately from Notation Central: {links} ({usd(total)} together). The other two templates need nothing extra.'
+    return f'{t["name"]} also needs three fonts from Notation Central, sold separately: {links} <span class="nw">({usd(total)})</span>. The other two need nothing extra.'
 
 def requires_html(t, where='box'):
     req = t.get('requires')
@@ -383,7 +386,7 @@ def requires_html(t, where='box'):
     return f'''<div class="requires" id="fonts" role="note">
       <strong>Fonts sold separately.</strong> {t["name"]} is built around three engraving fonts from Notation Central: {names}. They are not included, and the template will not look right without them. Buy and install them before you open the file.
       <ul>{items}</ul>
-      <span class="caps-sm">Everything else it needs is included or already on your computer.</span>
+      <em>Everything else it needs is included or already on your computer.</em>
     </div>'''
 
 def product(t):
@@ -421,10 +424,10 @@ def product(t):
     <h1>{t["name"]}</h1>
     <p class="lede">{t["lede"]}</p>
     {ORULE}
-    <div class="priceline"><span class="price">{usd(PRICE)}</span><span class="caps-sm">Sibelius template · one-time purchase</span></div>
+    <div class="priceline"><span class="price">{usd(PRICE)}</span><span class="caps-sm">One-time purchase</span></div>
     {requires_html(t)}
     <a class="btn btn-solid" href="{buy_link(t["name"], PRICE)}">Buy {t["name"]} · {usd(PRICE)}</a>
-    <a class="btn" href="/templates/complete-set/">All three for {usd(BUNDLE["price"])} · save {usd(BUNDLE["save"])}</a>
+    <a class="btn" href="/templates/complete-set/">All three · {usd(BUNDLE["price"])}</a>
     <a class="btn" href="{sample}">Preview the pages (PDF)</a>
     <ul class="spec">{spec}
     </ul>
@@ -436,7 +439,7 @@ def product(t):
     <div class="side"><h2>{t["tag"]}</h2></div>
     <div class="main-col">
       <p style="margin:0;font-size:22px">{t["about"]}</p>
-      <p style="margin:22px 0 0;font-style:italic">{PROOF}</p>
+      {roster('roster-left')}
     </div>
   </div>
 </section>
@@ -491,7 +494,7 @@ def bundle():
 <section class="wrap section split">
   <div class="side"><h2>In every template</h2></div>
   <div class="main-col"><ul class="spec" style="margin:0">{"".join(f"<li>{s}</li>" for s in COMMON_SPEC)}</ul>
-  <p style="margin:26px 0 0;font-style:italic">{PROOF}</p></div>
+  {roster('roster-left')}</div>
 </section>
 </main>
 <div class="buybar"><span>{BUNDLE["name"]} · {usd(BUNDLE["price"])}</span><a href="{buy_link(BUNDLE["name"], BUNDLE["price"])}">Buy</a></div>
