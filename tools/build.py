@@ -696,7 +696,7 @@ def tool():
   <div class="main-col">
     <details open><summary>Is my score uploaded anywhere?</summary><p>No. Your browser reads the PDF on your own computer. It is never sent to us or to anyone else.</p></details>
     <details><summary>What does it read from my score?</summary><p>The title, the composer, lyricist, and arranger, the orchestra or concert line, and the instrument names down the left of the first page of music. You can correct anything before you download.</p></details>
-    <details><summary>What if my score is a scan?</summary><p>A scan has no text to read, so type the details into the fields instead.</p></details>
+    <details><summary>What if nothing fills in?</summary><p>The tool can only read PDFs exported from notation software such as Sibelius, Dorico, or Finale. A scanned or photographed score is just a picture, so the boxes stay empty. Type your title, credits, and instruments into the boxes yourself and the pages are made the same way.</p></details>
     <details><summary>Is it free?</summary><p>Yes. Use the pages on any score you like, as often as you like.</p></details>
   </div>
 </section>
