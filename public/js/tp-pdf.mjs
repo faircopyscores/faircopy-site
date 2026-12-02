@@ -9,7 +9,7 @@ export const PAPERS = {
 
 export const STYLES = {
   ravel: {
-    name: 'The Ravel', border: 'double', rule: 'lozenge',
+    nm: 'The Ravel', border: 'double', rule: 'lozenge',
     label: { f: 'text', size: 19, tr: 7 },
     title: { f: 'display', size: 66, tr: 5.5, lead: 80, cap: 0.708 },
     artist: { f: 'italic', size: 32 },
@@ -18,7 +18,7 @@ export const STYLES = {
     ih: { f: 'display', size: 26, tr: 5.5, underline: true }, il: { f: 'text', size: 11.5, tr: 0.9 },
   },
   shostakovich: {
-    name: 'The Shostakovich', border: 'none', rule: 'thin',
+    nm: 'The Shostakovich', border: 'none', rule: 'thin',
     label: { f: 'text', size: 12, tr: 7 },
     title: { f: 'display', size: 52, tr: 13, lead: 72, cap: 0.7 },
     artist: { f: 'italic', size: 27 },
@@ -27,7 +27,7 @@ export const STYLES = {
     ih: { f: 'display', size: 19, tr: 10 }, il: { f: 'text', size: 10.5, tr: 2.6 },
   },
   korngold: {
-    name: 'The Korngold', border: 'bars', rule: 'plain',
+    nm: 'The Korngold', border: 'bars', rule: 'plain',
     label: { f: 'display', size: 17, tr: 2.2 },
     title: { f: 'display', size: 62, tr: 1, lead: 74, cap: 0.66 },
     artist: { f: 'italic', size: 29 },

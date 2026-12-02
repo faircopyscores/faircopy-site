@@ -42,7 +42,7 @@ async function generate() {
       const vp1 = page.getViewport({ scale: 1 }); const scale = Math.min(2.5, (box * (window.devicePixelRatio || 1)) / vp1.width); const vp = page.getViewport({ scale });
       if (mine !== run) return; c.width = vp.width; c.height = vp.height; await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
     }
-    status('Preview updated. ' + STYLES[style].name + ' style.');
+    status('Preview updated. ' + STYLES[style].nm + ' style.');
   } catch (e) { console.error(e); status('Something went wrong making the PDF. Please try again.', true); }
 }
 let timer; const later = () => { clearTimeout(timer); timer = setTimeout(generate, 350); };

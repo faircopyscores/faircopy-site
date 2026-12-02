@@ -16,3 +16,7 @@ No external requests. CSS inline. Fonts preloaded. Images WebP with srcset and f
 
 ## Still to decide
 Checkout (currently email orders), font list per template, licence terms.
+
+## Title page generator (/title-page-generator/)
+Runs entirely in the browser. `public/js/tp-extract.mjs` reads a score PDF (pdf.js), `tp-pdf.mjs` draws the two pages (pdf-lib),
+`tp-app.mjs` is the form. Libraries are in `public/vendor/` (pdf-lib MIT, fontkit MIT, pdf.js Apache-2.0); PDF fonts in `public/fonts/pdf/` (OFL / Apache-2.0).
