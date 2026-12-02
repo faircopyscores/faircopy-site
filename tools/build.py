@@ -1,57 +1,126 @@
 #!/usr/bin/env python3
-"""Builds the Fair Copy site into public/ from the TEMPLATES list below.
+"""Builds the Fair Copy site into public/.
 
 Run:  python3 tools/build.py
-Edit names, prices, copy or the bundle here, rebuild, commit, push.
+Names, prices, copy, FAQ and the bundle all live in this file. CSS is tools/site.css (inlined).
+Images come from tools/make_images.py and tools/make_og.py.
 """
-import os, html
+import os, re, json, html, datetime
+from urllib.parse import quote
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..', 'public')
 SITE = 'https://faircopyscores.com'
+BRAND = 'Fair Copy'
 CONTACT = 'faircopyscores@gmail.com'
-CSS_V = '4'
+TODAY = datetime.date.today().isoformat()
 
-PRICE = '$29.99'
-BUNDLE = {
-    'name': 'The Complete Set',
-    'price': '$69.99',
-    'was': '$89.97',
-    'save': 'Save $19.98',
-    'line': 'All three house styles, one download.',
-}
+PRICE = 29.99
+BUNDLE = {'slug': 'complete-set', 'name': 'The Complete Set', 'price': 69.99, 'was': 89.97}
+BUNDLE['save'] = round(BUNDLE['was'] - BUNDLE['price'], 2)
+
+def usd(x): return f'${x:,.2f}'
 
 TEMPLATES = [
     {
         'slug': 'the-ravel', 'no': 'No. 1', 'name': 'The Ravel',
-        'short': 'Victorian engraved capitals and a French-house serif for tempo marks. Ceremonial, warm, unmistakably a concert score.',
-        'lede': 'Victorian engraved capitals, a French-house serif for tempos, and the spacing of a printed concert score.',
-        'best': 'Concert and holiday programs',
-        'title_font': 'Victorian engraved capitals', 'tempo_font': 'French-house serif', 'layouts': '1',
+        'tag': 'The concert score',
+        'short': 'Engraved Victorian capitals and a French-house serif for tempo marks. Ceremonial, warm, unmistakably a concert score.',
+        'lede': 'Engraved Victorian capitals, a French-house serif for tempos, and the spacing of a printed concert score.',
+        'about': 'The Ravel is the template for the concert hall. The title is set in engraved Victorian capitals, tempo and metronome marks in a French-house serif, and instrument names in a classic book face. It reads like an edition from a publisher, which is how an orchestra decides, before a note is played, how seriously to take the chart.',
+        'best': 'Concert, pops and holiday programs',
+        'title_font': 'Engraved Victorian capitals', 'tempo_font': 'French-house serif', 'names': 'Classic serif', 'layouts': '1',
+        'extra': ['Engraved-style title capitals and a French-house tempo face', 'Italic bar numbers under every bar of the score'],
     },
     {
         'slug': 'the-shostakovich', 'no': 'No. 2', 'name': 'The Shostakovich',
-        'short': 'Wide-tracked Futura capitals, bold Bodoni tempos, circled rehearsal numbers. Eight title-block layouts, so nothing needs nudging.',
-        'lede': 'Wide-tracked Futura capitals, bold Bodoni tempos and circled rehearsal numbers, with eight title-block layouts.',
-        'best': 'Contemporary, film and games',
-        'title_font': 'Wide-tracked Futura', 'tempo_font': 'Bold Bodoni', 'layouts': '8',
+        'tag': 'The modern score',
+        'short': 'Wide-tracked geometric capitals, bold Bodoni tempos and circled rehearsal numbers. Eight title-block layouts, so nothing needs nudging.',
+        'lede': 'Wide-tracked geometric capitals, bold Bodoni tempos and circled rehearsal numbers, with eight title-block layouts built in.',
+        'about': 'The Shostakovich is clean, modern and architectural. Titles are set in wide-tracked geometric capitals between fine rules, tempos in bold Bodoni, rehearsal marks in circles. It comes as eight files, one for each kind of title block: one or two title lines, with or without a subtitle, with or without a dedication line. Pick the one that fits and the spacing is already right.',
+        'best': 'Contemporary, film and game scores',
+        'title_font': 'Wide-tracked geometric capitals', 'tempo_font': 'Bold Bodoni', 'names': 'Geometric sans', 'layouts': '8',
+        'extra': ['Eight title-block layouts: 1 or 2 title lines, subtitle, dedication', 'Circled rehearsal numbers and bold Bodoni tempo marks'],
     },
     {
         'slug': 'the-korngold', 'no': 'No. 3', 'name': 'The Korngold',
-        'short': 'Bold Times, condensed instrument names, nothing in the way. The studio and session classic, readable from the back desk.',
-        'lede': 'Bold Times and condensed instrument names: the plain, fast-reading page of the scoring stage.',
-        'best': 'Film sessions and pops concerts',
-        'title_font': 'Bold Times', 'tempo_font': 'Bold Times', 'layouts': '1',
+        'tag': 'The studio score',
+        'short': 'Bold Times, condensed instrument names and large time signatures. The scoring-stage classic, readable from the back desk.',
+        'lede': 'Bold Times, condensed instrument names and large time signatures: the plain, fast-reading page of the scoring stage.',
+        'about': 'The Korngold is the plain, fast-reading page of the scoring stage. Bold Times titles, condensed bold instrument names, and large time signatures that a conductor can catch at a glance. Nothing decorative, nothing in the way. When the red light is on and the clock is running, this is the layout to put on the stands.',
+        'best': 'Recording sessions and pops concerts',
+        'title_font': 'Bold Times', 'tempo_font': 'Bold Times', 'names': 'Condensed bold sans', 'layouts': '1',
+        'extra': ['Large time signatures the conductor can read at a glance', 'Condensed bold instrument names and bar numbers under every bar'],
     },
 ]
 
-def img(t, kind):
-    return f'/img/fair-copy-{t["slug"]}-' + ('title-block.png' if kind == 'title' else f'sibelius-template-{kind}.png')
+COMMON_SPEC = [
+    'Studio-ready titles and page numbering on score and every part',
+    'Custom lines for modern techniques, built in',
+    'Full score and 24 parts, in US (11 × 17 / 9 × 12 in) and UK/EU (A3 / A4) sizes',
+    'Print-ready: print it yourself or send it to the librarian',
+    'Title, composer and show typed once in File › Info',
+]
 
-def mail(subject):
-    from urllib.parse import quote
-    return f'mailto:{CONTACT}?subject=' + quote(subject)
+FAQ = [
+    ('What do I get?', 'Sibelius template files for the full score and its 24 parts, in US sizes (11 × 17 in score, 9 × 12 in parts) and UK/EU sizes (A3 score, A4 parts), plus PDFs showing how the score and parts print and a short read-me.'),
+    ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show and version once. The score and all 24 parts update together.'),
+    ('Can I change the instrumentation?', 'Yes. It is a normal Sibelius score: hide the staves you don’t need, or add instruments the usual way. Every part already has its own title block and tacet page.'),
+    ('How do I buy and get the files?', 'Press Buy and send the pre-filled email. We reply with a secure payment link, and your files arrive by email once it is paid.'),
+    ('Which fonts do I need?', 'The full font list for each template will be published here before launch.'),
+    ('Which versions of Sibelius does it work with?', 'The templates are made for current Sibelius on Mac and Windows. If you are on an older version, email us before you buy and we will confirm it opens.'),
+    ('Does it work with Dorico, Finale or MuseScore?', 'Not yet. These are Sibelius files.'),
+    ('Can I see it before I buy?', 'Yes. Each template has a free sample PDF with two score pages and three parts, so you can print it and put it on a stand.'),
+]
 
-def head(title, desc, path, image):
+# ---------------------------------------------------------------- helpers
+CSS = open(os.path.join(HERE, 'site.css'), encoding='utf-8').read()
+CSS = re.sub(r'/\*.*?\*/', '', CSS, flags=re.S)
+CSS = re.sub(r'\s*\n\s*', '', CSS)
+CSS = re.sub(r'\s*([{};,])\s*', r'\1', CSS).replace(';}', '}')
+
+DIMS = {'score': (792, 1224, [480, 800, 1320, 2200]), 'score-page-2': (792, 1224, [480, 800, 1320, 2200]),
+        'flute-part': (648, 864, [480, 800, 1320]), 'title-block': (792, 330, [640, 1100, 1800])}
+
+def stem(t, kind): return f'/img/{t["slug"]}-sibelius-orchestral-template-{kind}'
+def srcset(t, kind): return ', '.join(f'{stem(t, kind)}-{w}.webp {w}w' for w in DIMS[kind][2])
+def src(t, kind, w=None): return f'{stem(t, kind)}-{w or DIMS[kind][2][1]}.webp'
+
+def pic(t, kind, alt, sizes, cls='', eager=False, extra=''):
+    pw, ph, ws = DIMS[kind]
+    w = ws[1]; h = round(ph * w / pw)
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    c = f' class="{cls}"' if cls else ''
+    return f'<img{c} src="{src(t, kind)}" srcset="{srcset(t, kind)}" sizes="{sizes}" width="{w}" height="{h}" alt="{html.escape(alt)}" {load}{extra}>'
+
+def mail(subject, body=''):
+    u = f'mailto:{CONTACT}?subject=' + quote(subject)
+    return u + ('&amp;body=' + quote(body) if body else '')
+
+def buy_link(name, price):
+    return mail(f'Order: {name}', f'Hi Fair Copy,\n\nI’d like to buy {name} ({usd(price)}).\n\nPaper size I mostly use (US or A3/A4): \n\nThanks!')
+
+def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
+
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': BRAND, 'url': SITE + '/', 'email': CONTACT,
+       'logo': SITE + '/icon-512.png', 'description': 'Orchestral score and parts templates for Sibelius.'}
+
+def crumbs_ld(items):
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(items)]}
+
+def product_ld(name, desc, url, image, price, sku):
+    return {'@context': 'https://schema.org', '@type': 'Product', 'name': f'{name} — Sibelius orchestral template', 'description': desc,
+            'image': [SITE + image], 'sku': sku, 'category': 'Music notation templates', 'brand': {'@type': 'Brand', 'name': BRAND},
+            'offers': {'@type': 'Offer', 'url': SITE + url, 'price': f'{price:.2f}', 'priceCurrency': 'USD',
+                       'availability': 'https://schema.org/InStock', 'itemCondition': 'https://schema.org/NewCondition'}}
+
+def faq_ld(pairs):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pairs]}
+
+def head(title, desc, path, og, extra_head='', body_class=''):
+    bc = f' class="{body_class}"' if body_class else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -60,234 +129,389 @@ def head(title, desc, path, image):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}{path}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F4EEE2">
+<meta property="og:site_name" content="{BRAND}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{SITE}{image}">
+<meta property="og:image" content="{SITE}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v={CSS_V}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
+{extra_head}<style>{CSS}</style>
 </head>
-<body>
-
+<body{bc}>
+<a class="skip" href="#main">Skip to content</a>
 <header class="wrap site-header">
-  <a class="wordmark" href="/">Fair Copy</a>
+  <a class="wordmark" href="/" aria-label="Fair Copy home">Fair Copy</a>
   <nav class="site-nav" aria-label="Main">
     <a href="/#templates">Templates</a>
-    <a href="/#set">The set</a>
-    <a href="/#inside">What’s inside</a>
-    <a href="/#about">About</a>
+    <a href="/templates/complete-set/">The Complete Set</a>
+    <a href="/guides/orchestral-score-template-sibelius/">Guide</a>
+    <a href="/faq/">FAQ</a>
   </nav>
 </header>
 '''
 
-FOOT = '''
+def foot():
+    links = ''.join(f'<a href="/templates/{t["slug"]}/">{t["name"]}</a>' for t in TEMPLATES)
+    return f'''
 <footer class="site-footer">
   <div class="wrap">
     <a class="wordmark" href="/">Fair Copy</a>
+    <nav class="foot-nav" aria-label="Footer">{links}<a href="/templates/complete-set/">The Complete Set</a><a href="/guides/orchestral-score-template-sibelius/">Guide</a><a href="/faq/">FAQ</a><a href="mailto:{CONTACT}">Contact</a></nav>
     <span class="caps-sm">Orchestral templates for Sibelius</span>
   </div>
 </footer>
 '''
 
 ORULE = '<div class="orule" aria-hidden="true"><span></span><i></i><span></span></div>'
+PROOF = 'Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by concert and studio orchestras in Los Angeles, London, Nashville and Budapest.'
 
-def bundle_block():
+def faq_html(pairs, open_first=True):
+    return ''.join(f'<details{" open" if i == 0 and open_first else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(pairs))
+
+def set_block(tag='h2', cta='Buy the set'):
     names = ', '.join(t['name'] for t in TEMPLATES[:-1]) + ' and ' + TEMPLATES[-1]['name']
-    thumbs = ''.join(f'<img src="{img(t, "score")}" alt="" loading="lazy">' for t in TEMPLATES)
-    return f'''
-<section id="set" class="wrap section">
-  <div class="set">
+    thumbs = ''.join(pic(t, 'score', '', '(max-width:700px) 40vw, 240px') for t in TEMPLATES)
+    return f'''<div class="set">
     <div class="set-sheets" aria-hidden="true">{thumbs}</div>
     <div class="set-copy">
-      <div class="caps">The best value</div>
-      <h2>{BUNDLE["name"]}</h2>
-      <p class="lede">{BUNDLE["line"]} {names}.</p>
+      <div class="caps">Best value · Save {usd(BUNDLE["save"])}</div>
+      <{tag}>{BUNDLE["name"]}</{tag}>
+      <p class="lede">All three house styles in one download: {names}. The right page for the concert hall, the scoring stage and everything between.</p>
       {ORULE}
-      <div class="priceline"><span class="price">{BUNDLE["price"]} <s>{BUNDLE["was"]}</s></span><span class="caps-sm save">{BUNDLE["save"]}</span></div>
-      <a class="btn btn-solid" href="{mail("Fair Copy — The Complete Set")}">Buy the set</a>
+      <div class="priceline"><span class="price">{usd(BUNDLE["price"])} <s>{usd(BUNDLE["was"])}</s></span><span class="caps-sm">Three templates · one price</span></div>
+      <a class="btn btn-solid" href="{buy_link(BUNDLE["name"], BUNDLE["price"])}">{cta} · {usd(BUNDLE["price"])}</a>
     </div>
-  </div>
-</section>
-'''
+  </div>'''
 
 def card(t):
+    u = f'/templates/{t["slug"]}/'
     return f'''      <article class="card">
-        <a class="card-img" href="/templates/{t["slug"]}/"><img src="{img(t, "title")}" alt="{t["name"]} title block" loading="lazy"></a>
+        <a class="card-img" href="{u}" aria-label="{t["name"]}: see the pages">{pic(t, "title-block", t["name"] + " Sibelius template: title block of the full score", "(max-width:700px) 92vw, 380px")}</a>
         <div class="card-body">
-          <div class="caps" style="font-size:13px;letter-spacing:.3em">{t["no"]}</div>
-          <h3><a href="/templates/{t["slug"]}/">{t["name"]}</a></h3>
+          <div class="caps" style="font-size:13px">{t["no"]} · <span class="tag" style="letter-spacing:.02em;text-transform:none;font-size:16px">{t["tag"]}</span></div>
+          <h3><a href="{u}">{t["name"]}</a></h3>
           <p>{t["short"]}</p>
-          <div class="card-foot"><span class="price">{PRICE}</span><a href="/templates/{t["slug"]}/">See the pages</a></div>
+          <div class="card-foot"><span class="price">{usd(PRICE)}</span><a href="{u}">See the pages</a></div>
         </div>
       </article>
 '''
 
+# ---------------------------------------------------------------- pages
 def home():
-    hero = [TEMPLATES[1], TEMPLATES[2], TEMPLATES[0]]
-    sheets = ''.join(f'\n    <img class="s{i+1}" src="{img(t, "score")}" alt="{t["name"]}, first page of the full score" width="1320" height="2040">' for i, t in enumerate(hero))
-    rows = [('Title', 'title_font'), ('Tempo marks', 'tempo_font'), ('Title layouts', 'layouts'), ('Best for', 'best')]
-    th = ''.join(f'<th scope="col">{t["name"]}</th>' for t in TEMPLATES)
+    hero = [TEMPLATES[2], TEMPLATES[1], TEMPLATES[0]]
+    sz = '(max-width:700px) 52vw, 360px'
+    sheets = ''.join('\n    ' + pic(t, 'score', f'{t["name"]} Sibelius orchestral template, first page of the full score', sz, cls=f's{i+1}', eager=(i == 2)) for i, t in enumerate(hero))
+    preload = f'<link rel="preload" as="image" href="{src(TEMPLATES[0], "score")}" imagesrcset="{srcset(TEMPLATES[0], "score")}" imagesizes="{sz}" fetchpriority="high">\n'
+    rows = [('Title', 'title_font'), ('Tempo marks', 'tempo_font'), ('Instrument names', 'names'), ('Title layouts', 'layouts'), ('Best for', 'best')]
+    th = ''.join(f'<th scope="col"><a href="/templates/{t["slug"]}/">{t["name"]}</a></th>' for t in TEMPLATES)
     trs = ''.join('<tr><th scope="row">' + lab + '</th>' + ''.join(f'<td>{t[k]}</td>' for t in TEMPLATES) + '</tr>' for lab, k in rows)
-    trs += '<tr><th scope="row">Price</th>' + ''.join(f'<td class="price">{PRICE}</td>' for t in TEMPLATES) + '</tr>'
-    return head('Fair Copy — Orchestral templates for Sibelius',
-                'Sibelius orchestral templates from a working orchestrator: a full score and 24 parts, styled and spaced like a published edition.',
-                '/', img(TEMPLATES[0], 'score')) + f'''
-<main>
+    trs += '<tr><th scope="row">Price</th>' + ''.join(f'<td class="price">{usd(PRICE)}</td>' for t in TEMPLATES) + '</tr>'
+    desc = f'Three Sibelius orchestral templates with studio-ready titles, page numbering and 24 parts. Print-ready in US and A3/A4. {usd(PRICE)} each, or all three for {usd(BUNDLE["price"])}.'
+    lds = ld({'@context': 'https://schema.org', '@graph': [ORG,
+              {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': BRAND, 'publisher': {'@id': SITE + '/#org'}},
+              {'@type': 'ItemList', 'name': 'Sibelius orchestral templates', 'itemListElement': [
+                  {'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/templates/{t["slug"]}/', 'name': t['name']} for i, t in enumerate(TEMPLATES)]}]})
+    lds += ld(faq_ld(FAQ[:5]))
+    return head('Sibelius Orchestral Templates: Score & Parts | Fair Copy', desc, '/', '/og/fair-copy.png', preload + lds) + f'''
+<main id="main">
 <section class="wrap hero">
   <div class="hero-copy">
-    <div class="caps">Orchestral templates for Sibelius</div>
+    <div class="caps">Sibelius orchestral templates</div>
     <h1>Start from<br>a fair copy.</h1>
     {ORULE}
-    <p>Present a polished, professional set of score and parts to every ensemble you work with. Styled and spaced the way a publisher would hand them to an orchestra, with studio-ready titles and page numbering throughout.</p>
+    <p>Present a polished, professional set of score and parts to every ensemble you work with. Three Sibelius templates, built perfectly so you can spend your time writing.</p>
     <div class="actions">
-      <a class="btn btn-solid" href="#templates">See the templates</a>
-      <a class="btn" href="#set">All three for {BUNDLE["price"]}</a>
+      <a class="btn btn-solid" href="#templates">Choose a template · {usd(PRICE)}</a>
+      <a class="btn" href="/templates/complete-set/">All three · {usd(BUNDLE["price"])}</a>
     </div>
+    <p class="micro">One-time purchase. Free sample PDF for every template.</p>
   </div>
   <div class="sheets">{sheets}
   </div>
 </section>
 
+<div class="wrap proof">Performed by <b>New York Philharmonic</b> · <b>San Francisco Symphony</b> · <b>BBC Concert Orchestra</b> · and orchestras in <b>Los Angeles</b>, <b>London</b>, <b>Nashville</b> and <b>Budapest</b></div>
+
 <section id="templates" class="band">
   <div class="wrap section">
     <div class="center">
       <div class="caps">The collection</div>
-      <h2 class="h2-italic">Three house styles</h2>
+      <h2 class="h2-italic">Three house styles for orchestral scores</h2>
+      <p class="sub">Each one is a complete Sibelius score with 24 parts already laid out, with studio-ready titles and page numbering, ready to print in US and A3/A4.</p>
     </div>
     <div class="grid3">
 {"".join(card(t) for t in TEMPLATES)}    </div>
     <div class="compare">
       <table>
+        <caption class="caps" style="caption-side:top;text-align:left;padding-bottom:14px">Compare the templates</caption>
         <thead><tr><th></th>{th}</tr></thead>
         <tbody>{trs}</tbody>
       </table>
     </div>
   </div>
 </section>
-{bundle_block()}
+
+<section class="wrap section">
+  <div class="center">
+    <div class="caps">Why start from a template</div>
+    <h2 class="h2-italic">Built perfectly, so you can spend your time writing</h2>
+  </div>
+  <div class="three">
+    <div><h3>It looks published</h3><p>Titles, tempos, rehearsal marks and bar numbers are styled and placed like an engraved edition, on the score and on every part. Players trust a chart that looks like this.</p></div>
+    <div><h3>It reads fast on the stand</h3><p>Studio-ready titling and page numbering on every page, so nobody loses their place. Tempo marks sit above the top staff and above the strings, where conductors look.</p></div>
+    <div><h3>The setup is already done</h3><p>Spacing lives in the styles and engraving rules, not in hand-dragged objects. Skip the layout work and start writing on bar one.</p></div>
+  </div>
+</section>
+
+<section id="set" class="wrap" style="padding-bottom:88px">
+  {set_block()}
+</section>
+
 <section id="inside" class="band">
-  <div class="wrap inside">
+  <div class="wrap section inside">
   <div class="inside-intro">
-    <h2>What’s in<br>every file</h2>
-    <p>Spacing lives in the styles and engraving rules, not in hand-dragged objects. Change the paper size and the layout follows.</p>
+    <h2>What’s in<br>every template</h2>
+    <p>Everything a copyist would set up by hand, done once and done properly.</p>
   </div>
   <dl class="facts">
     <div><dt>Studio-ready titling</dt><dd>Every score and part is titled and page-numbered the way scoring stages and orchestra librarians expect, so players find their place at a glance.</dd></div>
     <div><dt>Custom lines</dt><dd>Lines for the techniques and transitions that come up in modern music, built in and ready to drop on the page.</dd></div>
     <div><dt>Print-ready</dt><dd>Ready to print yourself or send straight to the orchestra librarian.</dd></div>
-    <div><dt>US and UK/EU sizes</dt><dd>Every template comes formatted for both: US paper (11 × 17 in score, 9 × 12 in parts) and UK/EU paper (A3 score, A4 parts).</dd></div>
-    <div><dt>Full score and 24 parts</dt><dd>Mirrored score margins; titles and spacing set for every part.</dd></div>
-    <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves, strings.</dd></div>
-    <div><dt>One place to type</dt><dd>Title, composer, show and version all read from File › Info.</dd></div>
-    <div><dt>House style</dt><dd>Text, rehearsal marks, tempos and chord symbols, all styled.</dd></div>
-    <div><dt>A sample PDF</dt><dd>See every page before you buy.</dd></div>
+    <div><dt>US and UK/EU sizes</dt><dd>Formatted for both: US paper (11 × 17 in score, 9 × 12 in parts) and UK/EU paper (A3 score, A4 parts).</dd></div>
+    <div><dt>Full score and 24 parts</dt><dd>Mirrored score margins for binding; titles and spacing set for every part, with tacet pages ready.</dd></div>
+    <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves and strings. Hide what you don’t need.</dd></div>
+    <div><dt>One place to type</dt><dd>Title, composer, show and version all read from File › Info and update everywhere.</dd></div>
+    <div><dt>A complete house style</dt><dd>Text, rehearsal marks, tempos, dynamics and chord symbols, all styled to match.</dd></div>
   </dl>
   </div>
 </section>
 
-<section id="about" class="quote">
+<section class="wrap section">
+  <div class="center">
+    <div class="caps">How it works</div>
+    <h2 class="h2-italic">From download to first rehearsal</h2>
+  </div>
+  <div class="three">
+    <div><div class="num">1</div><h3>Open the template</h3><p>Choose the US or A3/A4 file and open it in Sibelius. The full orchestra and all 24 parts are already there.</p></div>
+    <div><div class="num">2</div><h3>Type your title once</h3><p>Fill in File › Info. The title block, headers and footers update on the score and every part.</p></div>
+    <div><div class="num">3</div><h3>Write, then print</h3><p>Write your music. When you’re done, print the set yourself or send the PDFs to the librarian.</p></div>
+  </div>
+</section>
+
+<section id="about" class="band quote">
   <div class="caps">Heard in concert</div>
-  <p style="margin-top:24px">Scores set in these templates have been performed by the New York Philharmonic, the San Francisco Symphony and the BBC Concert Orchestra, and by concert and studio orchestras in Los Angeles, London, Nashville and Budapest.</p>
+  <p>{PROOF}</p>
+</section>
+
+<section class="wrap section split">
+  <div class="side"><h2>Questions</h2><p style="margin:18px 0 0"><a href="/faq/">Read all the questions</a></p></div>
+  <div class="main-col">{faq_html(FAQ[:5])}</div>
+</section>
+
+<section class="cta">
+  <h2>Hand them a fair copy.</h2>
+  <div class="actions">
+    <a class="btn btn-solid" href="#templates">Choose a template · {usd(PRICE)}</a>
+    <a class="btn" href="/templates/complete-set/">All three · {usd(BUNDLE["price"])}</a>
+  </div>
 </section>
 </main>
-''' + FOOT + '\n</body>\n</html>\n'
+''' + foot() + '</body>\n</html>\n'
+
+GALLERY_JS = '''<script>
+document.querySelectorAll('.thumbs button').forEach(function(b){b.addEventListener('click',function(){
+var m=document.getElementById('main-sheet'),z=document.getElementById('zoom');
+m.srcset=b.dataset.srcset;m.src=b.dataset.src;m.alt=b.dataset.alt;m.width=b.dataset.w;m.height=b.dataset.h;z.href=b.dataset.full;
+document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});});});
+</script>'''
 
 def product(t):
+    url = f'/templates/{t["slug"]}/'
     others = [o for o in TEMPLATES if o is not t]
-    also = ''.join(f'<a href="/templates/{o["slug"]}/"><img src="{img(o, "title")}" alt="" loading="lazy"><span><strong>{o["name"]}</strong>{PRICE}</span></a>' for o in others)
-    thumbs = [('score', 'Show the score', 'first page of the full score'), ('part', 'Show the flute part', 'first page of the flute part'), ('title', 'Show the title block', 'title block')]
-    tb = ''.join(f'\n      <button type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{lab}" data-src="{img(t, k)}" data-alt="{t["name"]}, {alt}"><img src="{img(t, k)}" alt=""></button>' for i, (k, lab, alt) in enumerate(thumbs))
-    return head(f'{t["name"]} — Sibelius orchestral template · Fair Copy',
-                f'{t["name"]}: {t["lede"]} Full score and 24 parts for Sibelius, in US and UK/EU sizes.',
-                f'/templates/{t["slug"]}/', img(t, 'score')) + f'''
-<main>
-<div class="wrap crumbs"><a href="/#templates">Templates</a> <span aria-hidden="true">◆</span> {t["name"]}</div>
+    also = ''.join(f'<a href="/templates/{o["slug"]}/">{pic(o, "title-block", "", "130px")}<span><strong>{o["name"]}</strong>{o["tag"]} · {usd(PRICE)}</span></a>' for o in others)
+    also += f'<a href="/templates/complete-set/">{pic(TEMPLATES[0], "score", "", "130px")}<span><strong>{BUNDLE["name"]}</strong>All three · {usd(BUNDLE["price"])}</span></a>'
+    views = [('score', 'the first page of the full score', 'Score, page 1'), ('score-page-2', 'the second page of the full score', 'Score, page 2'),
+             ('flute-part', 'the first page of the flute part', 'Flute part'), ('title-block', 'the title block', 'Title block')]
+    tb = ''
+    for i, (k, alt, lab) in enumerate(views):
+        pw, ph, ws = DIMS[k]
+        tb += f'\n      <button type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="Show {lab.lower()}" data-src="{src(t, k)}" data-srcset="{srcset(t, k)}" data-full="{src(t, k, ws[-1])}" data-w="{ws[1]}" data-h="{round(ph * ws[1] / pw)}" data-alt="{t["name"]} Sibelius template, {alt}">{pic(t, k, "", "120px")}</button>'
+    spec = ''.join(f'\n      <li>{s}</li>' for s in t['extra'] + COMMON_SPEC + [f'Best for: {t["best"].lower()}'])
+    desc = f'{t["name"]} is {t["tag"].lower()} for Sibelius: an orchestral template with 24 parts, studio-ready titles and page numbering, in US and A3/A4. {usd(PRICE)}.'
+    sz = '(max-width:900px) 92vw, 680px'
+    preload = f'<link rel="preload" as="image" href="{src(t, "score")}" imagesrcset="{srcset(t, "score")}" imagesizes="{sz}" fetchpriority="high">\n'
+    faqs = FAQ[:6]
+    lds = ld(product_ld(t['name'], desc, url, src(t, 'score', 1320), PRICE, 'FC-' + t['slug'].upper())) + ld(crumbs_ld([('Templates', '/#templates'), (t['name'], url)])) + ld(faq_ld(faqs))
+    sample = f'/samples/fair-copy-{t["slug"]}-sample.pdf'
+    return head(f'{t["name"]}: Sibelius Orchestral Score Template | Fair Copy', desc, url, f'/og/{t["slug"]}.png', preload + lds, 'has-bar') + f'''
+<main id="main">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/#templates">Templates</a> <span aria-hidden="true">◆</span> {t["name"]}</nav>
 
 <section class="wrap product">
   <div class="gallery">
-    <img id="main-sheet" class="main" src="{img(t, "score")}" alt="{t["name"]}, first page of the full score" width="1320" height="2040">
+    <a id="zoom" class="zoom" href="{src(t, "score", 2200)}" target="_blank" rel="noopener" aria-label="Open the page at full size">{pic(t, "score", f'{t["name"]} Sibelius orchestral template, the first page of the full score', sz, cls="main", eager=True, extra=' id="main-sheet"')}</a>
     <div class="thumbs">{tb}
     </div>
+    <small>Click the page to see it at full size.</small>
   </div>
 
   <aside class="buybox">
-    <div class="caps">{t["no"]} · Sibelius template</div>
+    <div class="caps">{t["no"]} · {t["tag"]}</div>
     <h1>{t["name"]}</h1>
     <p class="lede">{t["lede"]}</p>
     {ORULE}
-    <div class="priceline"><span class="price">{PRICE}</span><span class="caps-sm" style="font-size:14px">Instant download</span></div>
-    <a class="btn btn-solid" href="{mail("Fair Copy — " + t["name"])}">Buy {t["name"]}</a>
-    <a class="btn" href="/#set">Or all three for {BUNDLE["price"]}</a>
-    <ul class="spec">
-      <li>For Sibelius, Mac and Windows</li>
-      <li>Full score and 24 parts, in US (11 × 17 / 9 × 12 in) and UK/EU (A3 / A4) sizes</li>
-      <li>Studio-ready titles and page numbering on score and parts</li>
-      <li>Custom lines for modern techniques, built in</li>
-      <li>Print-ready: print it yourself or send it to the librarian</li>
-      <li>Title, composer and show typed once in File › Info</li>
-      <li>Best for: {t["best"]}</li>
+    <div class="priceline"><span class="price">{usd(PRICE)}</span><span class="caps-sm">Sibelius template · one-time purchase</span></div>
+    <a class="btn btn-solid" href="{buy_link(t["name"], PRICE)}">Buy {t["name"]} · {usd(PRICE)}</a>
+    <a class="btn" href="/templates/complete-set/">All three for {usd(BUNDLE["price"])} · save {usd(BUNDLE["save"])}</a>
+    <a class="btn" href="{sample}" download>Download the free sample PDF</a>
+    <ul class="spec">{spec}
     </ul>
   </aside>
 </section>
 
 <section class="band">
   <div class="wrap section split">
-    <div class="side">
-      <h2>The orchestra</h2>
-      <p style="margin:20px 0 0;max-width:360px">Hide the staves you don’t need. Every part already has its own title block and tacet page.</p>
-    </div>
-    <div class="main-col groups">
-      <div><h3>Woodwinds</h3><p>Flutes 1.2, Piccolo 3, Oboes 1.2, English Horn, Clarinets 1.2 in B♭, Bass Clarinet, Bassoons 1.2, Contrabassoon</p></div>
-      <div><h3>Brass</h3><p>Horns 1.3 and 2.4 in F, Trumpets 1.2 and 3 in B♭, Trombones 1.2, Bass Trombone, Tuba</p></div>
-      <div><h3>Percussion &amp; keys</h3><p>Timpani, three percussion staves, Organ and Pedals, Harp</p></div>
-      <div><h3>Voices &amp; strings</h3><p>Choir, 1st and 2nd Violins, Violas, Cellos, Basses</p></div>
+    <div class="side"><h2>{t["tag"]}</h2></div>
+    <div class="main-col">
+      <p style="margin:0;font-size:22px">{t["about"]}</p>
+      <p style="margin:22px 0 0;font-style:italic">{PROOF}</p>
     </div>
   </div>
 </section>
 
 <section class="wrap section split">
-  <div class="side"><h2>Questions</h2></div>
-  <div class="main-col">
-    <details open>
-      <summary>How do I put in my title?</summary>
-      <p>Open File › Info and type it. The score and all 24 parts update together.</p>
-    </details>
-    <details>
-      <summary>Which fonts do I need?</summary>
-      <p>The full font list will be published here before launch.</p>
-    </details>
-    <details>
-      <summary>Does it work with Dorico?</summary>
-      <p>Not yet. These are Sibelius files.</p>
-    </details>
+  <div class="side">
+    <h2>The orchestra</h2>
+    <p style="margin:18px 0 0;max-width:360px">Hide the staves you don’t need. Every part already has its own title block and tacet page.</p>
+  </div>
+  <div class="main-col groups">
+    <div><h3>Woodwinds</h3><p>Flutes 1.2, Piccolo 3, Oboes 1.2, English Horn, Clarinets 1.2 in B♭, Bass Clarinet, Bassoons 1.2, Contrabassoon</p></div>
+    <div><h3>Brass</h3><p>Horns 1.3 and 2.4 in F, Trumpets 1.2 and 3 in B♭, Trombones 1.2, Bass Trombone, Tuba</p></div>
+    <div><h3>Percussion &amp; keys</h3><p>Timpani, three percussion staves, Organ and Pedals, Harp</p></div>
+    <div><h3>Voices &amp; strings</h3><p>Choir, 1st and 2nd Violins, Violas, Cellos, Basses</p></div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap" style="padding-top:72px;padding-bottom:72px">
-    <h2 class="caps center" style="font-weight:500;margin:0">Also in the collection</h2>
-    <div class="also">{also}</div>
+  <div class="wrap section split">
+    <div class="side"><h2>Questions</h2><p style="margin:18px 0 0"><a href="/faq/">Read all the questions</a></p></div>
+    <div class="main-col">{faq_html(faqs)}</div>
   </div>
 </section>
+
+<section class="wrap" style="padding-top:72px;padding-bottom:72px">
+  <h2 class="caps center" style="font-weight:500;margin:0">Also in the collection</h2>
+  <div class="also">{also}</div>
+</section>
 </main>
-''' + FOOT + '''
-<script>
-document.querySelectorAll('.thumbs button').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var m = document.getElementById('main-sheet');
-    m.src = b.dataset.src; m.alt = b.dataset.alt;
-    document.querySelectorAll('.thumbs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-  });
-});
-</script>
-</body>
-</html>
-'''
+<div class="buybar"><span>{t["name"]} · {usd(PRICE)}</span><a href="{buy_link(t["name"], PRICE)}">Buy</a></div>
+''' + foot() + GALLERY_JS + '\n</body>\n</html>\n'
+
+def bundle():
+    url = '/templates/complete-set/'
+    desc = f'All three Fair Copy Sibelius orchestral templates in one download: The Ravel, The Shostakovich and The Korngold. {usd(BUNDLE["price"])}, save {usd(BUNDLE["save"])}.'
+    lds = ld(product_ld(BUNDLE['name'], desc, url, src(TEMPLATES[0], 'score', 1320), BUNDLE['price'], 'FC-COMPLETE-SET')) + ld(crumbs_ld([('Templates', '/#templates'), (BUNDLE['name'], url)]))
+    cards = ''.join(card(t) for t in TEMPLATES)
+    return head('The Complete Set — 3 Sibelius Orchestral Templates | Fair Copy', desc, url, '/og/fair-copy.png', lds, 'has-bar') + f'''
+<main id="main">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/#templates">Templates</a> <span aria-hidden="true">◆</span> {BUNDLE["name"]}</nav>
+<section class="wrap" style="padding-top:32px;padding-bottom:72px">
+  {set_block(tag='h1', cta='Buy the set')}
+</section>
+<section class="band">
+  <div class="wrap section">
+    <div class="center"><div class="caps">What’s in the set</div><h2 class="h2-italic">One for every room you write for</h2>
+    <p class="sub">Bought one at a time the three templates come to {usd(BUNDLE["was"])}. Together they are {usd(BUNDLE["price"])}.</p></div>
+    <div class="grid3">
+{cards}    </div>
+  </div>
+</section>
+<section class="wrap section split">
+  <div class="side"><h2>In every template</h2></div>
+  <div class="main-col"><ul class="spec" style="margin:0">{"".join(f"<li>{s}</li>" for s in COMMON_SPEC)}</ul>
+  <p style="margin:26px 0 0;font-style:italic">{PROOF}</p></div>
+</section>
+</main>
+<div class="buybar"><span>{BUNDLE["name"]} · {usd(BUNDLE["price"])}</span><a href="{buy_link(BUNDLE["name"], BUNDLE["price"])}">Buy</a></div>
+''' + foot() + '</body>\n</html>\n'
+
+def faq_page():
+    desc = 'Answers about Fair Copy Sibelius orchestral templates: what you get, paper sizes, fonts, Sibelius versions, how to buy and free sample PDFs.'
+    lds = ld(faq_ld(FAQ)) + ld(crumbs_ld([('FAQ', '/faq/')]))
+    return head('Sibelius Orchestral Template FAQ | Fair Copy', desc, '/faq/', '/og/fair-copy.png', lds) + f'''
+<main id="main">
+<div class="wrap prose">
+  <div class="caps">Questions</div>
+  <h1>Frequently asked questions</h1>
+  <p class="lede">What people ask before buying a Sibelius orchestral template.</p>
+  <div style="margin-top:36px">{faq_html(FAQ, open_first=False)}</div>
+  <div class="callout"><h2>Still not sure?</h2><p>Email <a href="mailto:{CONTACT}">{CONTACT}</a> and ask. Or <a href="/#templates">look at the three templates</a> and download a free sample PDF.</p></div>
+</div>
+</main>
+''' + foot() + '</body>\n</html>\n'
+
+def guide():
+    url = '/guides/orchestral-score-template-sibelius/'
+    desc = 'How to lay out an orchestral score and parts in Sibelius: paper sizes, title blocks, page numbering, tempo marks and parts, the way studios and librarians expect.'
+    r, s, k = TEMPLATES[0], TEMPLATES[1], TEMPLATES[2]
+    lds = ld({'@context': 'https://schema.org', '@type': 'Article', 'headline': 'How to lay out an orchestral score and parts in Sibelius', 'description': desc,
+              'image': [SITE + src(r, 'score', 1320)], 'datePublished': '2026-12-02', 'dateModified': TODAY,
+              'author': {'@id': SITE + '/#org'}, 'publisher': ORG, 'mainEntityOfPage': SITE + url}) + ld(crumbs_ld([('Guide', url)]))
+    fig = lambda t, kind, cap: f'<figure>{pic(t, kind, cap, "(max-width:760px) 92vw, 720px")}<figcaption>{cap}</figcaption></figure>'
+    return head('How to Lay Out an Orchestral Score in Sibelius | Fair Copy', desc, url, '/og/fair-copy.png', lds) + f'''
+<main id="main">
+<article class="wrap prose">
+  <div class="caps">Guide</div>
+  <h1>How to lay out an orchestral score and parts in Sibelius</h1>
+  <p class="lede">A score that looks professional gets a better first read. Here is what orchestras, scoring stages and librarians expect to see on the page, and how to set it up in Sibelius.</p>
+
+  <h2>1. Use the paper sizes players expect</h2>
+  <p>In the US, full scores are usually printed on tabloid paper (11 × 17 in) and parts on 9 × 12 in. In the UK and Europe the usual pair is A3 for the score and A4 for parts. Set the size in Layout › Document Setup before you write anything, because changing it later reflows every page. For a bound score, mirror the margins so the inside edge has room for the binding.</p>
+
+  <h2>2. Build a title block that reads at a glance</h2>
+  <p>The first page should show the title, the composer, lyricist and arranger, and what the chart is for: the orchestra, show or session. In Sibelius, type these once in File › Info and let the text on the page read from those fields. Then the score and every part stay in step when something changes.</p>
+  {fig(r, 'title-block', 'A title block that reads from File › Info: show, title, composer, lyricist and arranger.')}
+
+  <h2>3. Put a title and page number on every page</h2>
+  <p>On a session, pages get separated and stands get swapped. Every page of the score and of each part should carry the part name, the title and the page number in its header, and a version in the footer, so a player can find their place in seconds.</p>
+
+  <h2>4. Number the bars and place tempo marks where conductors look</h2>
+  <p>Studio scores number every bar, usually beneath the bottom staff, so anyone can call a bar number and everyone can find it. Tempo text and rehearsal marks belong above the top staff and again above the strings. In Sibelius these are system objects: choose where they appear in Appearance › House Style › System Object Positions.</p>
+  {fig(k, 'score', 'Bar numbers under every bar, large time signatures, and tempo marks above the top staff and the strings.')}
+
+  <h2>5. Keep spacing in the styles, not in dragged objects</h2>
+  <p>If you nudge text by hand, the layout breaks the moment the page size or the music changes. Set positions in the text styles, Default Positions and Appearance › Engraving Rules, so the layout holds when the music changes.</p>
+
+  <h2>6. Make the parts as carefully as the score</h2>
+  <p>Players only ever see their part. Each one needs its own title block, sensible multirests, a clear tacet page when the instrument doesn’t play, and the same fonts and marks as the score.</p>
+  {fig(s, 'flute-part', 'A part with its own title block, header and tacet bar.')}
+
+  <div class="callout">
+    <h2>Or start with all of this already done</h2>
+    <p>Fair Copy templates are complete Sibelius scores with 24 parts, set up exactly this way, in US and A3/A4 sizes. Choose <a href="/templates/{r["slug"]}/">{r["name"]}</a> for the concert hall, <a href="/templates/{s["slug"]}/">{s["name"]}</a> for a modern page, or <a href="/templates/{k["slug"]}/">{k["name"]}</a> for the scoring stage. Each is {usd(PRICE)}, or <a href="/templates/complete-set/">all three for {usd(BUNDLE["price"])}</a>.</p>
+    <div class="actions"><a class="btn btn-solid" href="/#templates">See the templates</a></div>
+  </div>
+</article>
+</main>
+''' + foot() + '</body>\n</html>\n'
+
+def notfound():
+    return head('Page not found | Fair Copy', 'This page could not be found.', '/404.html', '/og/fair-copy.png').replace('index, follow, max-image-preview:large', 'noindex') + '''
+<main id="main" class="wrap center" style="padding-top:120px;padding-bottom:120px"><div class="caps">Tacet</div><h1 style="font-family:var(--d);font-weight:900;font-size:64px;margin:16px 0">Page not found</h1><p><a href="/">Back to the templates</a></p></main>
+''' + foot() + '</body>\n</html>\n'
 
 def redirect(to):
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0; url={to}"></head><body><a href="{to}">This page has moved.</a></body></html>\n'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"></head><body><a href="{to}">This page has moved.</a></body></html>\n'
 
 def write(path, text):
     full = os.path.join(ROOT, path)
@@ -298,8 +522,15 @@ def write(path, text):
 write('index.html', home())
 for t in TEMPLATES:
     write(f'templates/{t["slug"]}/index.html', product(t))
+write('templates/complete-set/index.html', bundle())
+write('faq/index.html', faq_page())
+write('guides/orchestral-score-template-sibelius/index.html', guide())
+write('404.html', notfound())
 for old, new in [('hark-style', 'the-ravel'), ('the-williams', 'the-korngold')]:
     write(f'templates/{old}/index.html', redirect(f'/templates/{new}/'))
-urls = ['/'] + [f'/templates/{t["slug"]}/' for t in TEMPLATES]
-write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+urls = ['/'] + [f'/templates/{t["slug"]}/' for t in TEMPLATES] + ['/templates/complete-set/', '/guides/orchestral-score-template-sibelius/', '/faq/']
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+write('site.webmanifest', json.dumps({'name': BRAND, 'short_name': BRAND, 'start_url': '/', 'display': 'browser', 'background_color': '#F4EEE2', 'theme_color': '#F4EEE2',
+      'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}))
 print('built', urls)

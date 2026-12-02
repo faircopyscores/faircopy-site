@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://faircopyscores.com/</loc></url>
-<url><loc>https://faircopyscores.com/templates/the-ravel/</loc></url>
-<url><loc>https://faircopyscores.com/templates/the-shostakovich/</loc></url>
-<url><loc>https://faircopyscores.com/templates/the-korngold/</loc></url>
+<url><loc>https://faircopyscores.com/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://faircopyscores.com/templates/the-ravel/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://faircopyscores.com/templates/the-shostakovich/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://faircopyscores.com/templates/the-korngold/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://faircopyscores.com/templates/complete-set/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://faircopyscores.com/guides/orchestral-score-template-sibelius/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://faircopyscores.com/faq/</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
