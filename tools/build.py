@@ -154,6 +154,7 @@ def head(title, desc, path, og, extra_head='', body_class=''):
   <nav class="site-nav" aria-label="Main">
     <a href="/#templates">Templates</a>
     <a href="/templates/complete-set/">The Complete Set</a>
+    <a href="/title-page-generator/">Title Page Tool</a>
     <a href="/guides/orchestral-score-template-sibelius/">Guide</a>
     <a href="/faq/">FAQ</a>
   </nav>
@@ -166,7 +167,7 @@ def foot():
 <footer class="site-footer">
   <div class="wrap">
     <a class="wordmark" href="/">Fair Copy</a>
-    <nav class="foot-nav" aria-label="Footer">{links}<a href="/templates/complete-set/">The Complete Set</a><a href="/guides/orchestral-score-template-sibelius/">Guide</a><a href="/faq/">FAQ</a><a href="mailto:{CONTACT}">Contact</a></nav>
+    <nav class="foot-nav" aria-label="Footer">{links}<a href="/templates/complete-set/">The Complete Set</a><a href="/title-page-generator/">Title Page Tool</a><a href="/guides/orchestral-score-template-sibelius/">Guide</a><a href="/faq/">FAQ</a><a href="mailto:{CONTACT}">Contact</a></nav>
     <span class="caps-sm">Orchestral templates for Sibelius</span>
   </div>
 </footer>
@@ -505,6 +506,78 @@ def guide():
 </main>
 ''' + foot() + '</body>\n</html>\n'
 
+def tool():
+    url = '/title-page-generator/'
+    desc = 'Free score title page generator. Drop in your score PDF or type the details, pick a style, and download a title page and instrumentation page as a print-ready PDF.'
+    lds = ld({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Fair Copy Title Page Generator', 'url': SITE + url, 'description': desc,
+              'applicationCategory': 'DesignApplication', 'operatingSystem': 'Any', 'browserRequirements': 'Requires JavaScript',
+              'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'publisher': {'@id': SITE + '/#org'}}) + ld(crumbs_ld([('Title page generator', url)]))
+    styles = ''.join(f'<label><input type="radio" name="tp-style" value="{t["slug"][4:]}"{" checked" if i == 0 else ""}><span>{t["name"]}<small>{t["tag"]}</small></span></label>' for i, t in enumerate(TEMPLATES))
+    demo = 'Flutes 1.2\nOboes 1.2\nClarinets 1.2 in B♭\nBassoons 1.2\n\nHorns 1.2 in F\nTrumpets 1.2 in B♭\nTrombones 1.2\nTuba\n\nTimpani\nPercussion\nHarp\n\n1st Violins\n2nd Violins\nViolas\nCellos\nBasses'
+    return head('Free Score Title Page Generator (PDF) | Fair Copy', desc, url, '/og/fair-copy.png', lds) + f'''
+<main id="main">
+<div class="wrap" style="padding-top:48px">
+  <div class="caps">Free tool</div>
+  <h1 style="margin:14px 0 0;font-family:var(--d);font-weight:900;font-size:clamp(40px,5.4vw,68px);line-height:1.02">Score title page generator</h1>
+  <p class="lede" style="max-width:760px">Drop in your score and get a title page and an instrumentation page in seconds, in any of the three Fair Copy styles. It runs in your browser, so your score never leaves your computer.</p>
+</div>
+<section class="wrap tool">
+  <form id="tp-form" onsubmit="return false">
+    <label class="drop" id="tp-drop"><input type="file" id="tp-file" accept="application/pdf,.pdf"><strong>Drop your score PDF here</strong>or click to choose a file. We read the title, credits and instrument names from the first page.</label>
+    <p id="tp-status" role="status" aria-live="polite"></p>
+
+    <fieldset><legend>Style</legend><div class="styles">{styles}</div></fieldset>
+
+    <div class="field"><label class="lab" for="tp-title">Title (one or two lines)</label><textarea id="tp-title" rows="2">Title of\nthe Piece</textarea></div>
+    <div class="field"><label class="lab" for="tp-subtitle">Composer or artist line</label><input id="tp-subtitle" value="Composer Name"></div>
+    <fieldset><legend>Credits (what they did, and who)</legend>
+      <div class="row2" style="margin-top:0"><input aria-label="Credit 1 role" id="tp-role1" value="Arranged and Orchestrated by"><input aria-label="Credit 1 name" id="tp-name1" value="Your Name"></div>
+      <div class="row2"><input aria-label="Credit 2 role" id="tp-role2" value="Conducted by"><input aria-label="Credit 2 name" id="tp-name2" value="Conductor Name"></div>
+      <div class="row2"><input aria-label="Credit 3 role" id="tp-role3" placeholder="Lyrics by"><input aria-label="Credit 3 name" id="tp-name3" placeholder="Name"></div>
+    </fieldset>
+    <div class="row2" style="margin-top:16px">
+      <div><label class="lab" for="tp-org">Orchestra or client</label><div class="field" style="margin:0"><input id="tp-org" value="City Symphony"></div></div>
+      <div><label class="lab" for="tp-prog">Concert or project</label><div class="field" style="margin:0"><input id="tp-prog" value="Holiday Pops"></div></div>
+    </div>
+    <div class="row2" style="margin-top:16px">
+      <div><label class="lab" for="tp-date">Date</label><div class="field" style="margin:0"><input id="tp-date" value="December 2026"></div></div>
+      <div><label class="lab" for="tp-label">Header</label><div class="field" style="margin:0"><select id="tp-label"><option>Full Score</option><option>Transposed Score</option><option>Score in C</option><option>Conductor’s Score</option></select></div></div>
+    </div>
+    <div class="field"><label class="lab" for="tp-instr">Instrumentation (one per line, blank line between sections)</label><textarea id="tp-instr" rows="14">{demo}</textarea></div>
+    <div class="field"><label class="lab" for="tp-paper">Paper size</label><select id="tp-paper"><option value="tabloid">US score · 11 × 17 in</option><option value="a3">UK/EU score · A3</option><option value="part">US part · 9 × 12 in</option><option value="a4">UK/EU part · A4</option></select></div>
+  </form>
+
+  <div class="preview">
+    <div class="pages">
+      <figure><canvas id="tp-c1" width="396" height="612" aria-label="Preview of the title page"></canvas><figcaption>Title page</figcaption></figure>
+      <figure><canvas id="tp-c2" width="396" height="612" aria-label="Preview of the instrumentation page"></canvas><figcaption>Instrumentation</figcaption></figure>
+    </div>
+    <div class="actions"><button class="btn btn-solid" id="tp-download" type="button" disabled style="flex:1 1 100%">Download the PDF · free</button></div>
+    <p class="micro">Two pages, print-ready. Add them to the front of your score.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <div class="center"><div class="caps">Make the rest of the score match</div><h2 class="h2-italic">The title page is the start. The templates do the rest.</h2>
+    <p class="sub">Each style here has a matching Sibelius orchestral template: full score and 24 parts, with studio-ready titles and page numbering, ready to print.</p></div>
+    <div class="grid3">
+{"".join(card(t) for t in TEMPLATES)}    </div>
+  </div>
+</section>
+
+<section class="wrap section split">
+  <div class="side"><h2>How it works</h2></div>
+  <div class="main-col">
+    <details open><summary>Is my score uploaded anywhere?</summary><p>No. The PDF is read by your own browser and never sent to us or anyone else.</p></details>
+    <details><summary>What does it read from my score?</summary><p>The title, the composer, lyricist and arranger, the orchestra or concert line, and the instrument names down the left of the first page of music. You can correct anything before you download.</p></details>
+    <details><summary>What if my score is a scan?</summary><p>A scanned score has no text to read, so type the details into the fields.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. Use the pages on any score you like.</p></details>
+  </div>
+</section>
+</main>
+''' + foot() + '<script type="module" src="/js/tp-app.mjs"></script>\n</body>\n</html>\n'
+
 def notfound():
     return head('Page not found | Fair Copy', 'This page could not be found.', '/404.html', '/og/fair-copy.png').replace('index, follow, max-image-preview:large', 'noindex') + '''
 <main id="main" class="wrap center" style="padding-top:120px;padding-bottom:120px"><div class="caps">Tacet</div><h1 style="font-family:var(--d);font-weight:900;font-size:64px;margin:16px 0">Page not found</h1><p><a href="/">Back to the templates</a></p></main>
@@ -524,11 +597,12 @@ for t in TEMPLATES:
     write(f'templates/{t["slug"]}/index.html', product(t))
 write('templates/complete-set/index.html', bundle())
 write('faq/index.html', faq_page())
+write('title-page-generator/index.html', tool())
 write('guides/orchestral-score-template-sibelius/index.html', guide())
 write('404.html', notfound())
 for old, new in [('hark-style', 'the-ravel'), ('the-williams', 'the-korngold')]:
     write(f'templates/{old}/index.html', redirect(f'/templates/{new}/'))
-urls = ['/'] + [f'/templates/{t["slug"]}/' for t in TEMPLATES] + ['/templates/complete-set/', '/guides/orchestral-score-template-sibelius/', '/faq/']
+urls = ['/'] + [f'/templates/{t["slug"]}/' for t in TEMPLATES] + ['/templates/complete-set/', '/title-page-generator/', '/guides/orchestral-score-template-sibelius/', '/faq/']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 write('site.webmanifest', json.dumps({'name': BRAND, 'short_name': BRAND, 'start_url': '/', 'display': 'browser', 'background_color': '#F4EEE2', 'theme_color': '#F4EEE2',

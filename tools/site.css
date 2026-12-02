@@ -165,3 +165,32 @@ body{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.site-header,.site-footer,.buybar,.actions{display:none}}
+/* title page generator */
+.tool{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;padding-top:40px;padding-bottom:88px}
+.tool form{flex:1 1 420px;min-width:0}
+.tool .preview{flex:1 1 420px;min-width:0;position:sticky;top:20px}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pages canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 2px 4px rgba(60,40,10,.12),0 14px 30px rgba(60,40,10,.16)}
+.pages figure{margin:0}
+.pages figcaption{margin-top:8px;font-size:14px;font-style:italic;color:var(--soft);text-align:center}
+.drop{display:block;border:1.5px dashed var(--ink);background:var(--card);padding:28px 20px;text-align:center;cursor:pointer}
+.drop.over{background:#fff}
+.drop strong{display:block;font-family:var(--d);font-size:22px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+fieldset{border:0;padding:0;margin:28px 0 0}
+legend,.lab{display:block;padding:0;margin:0 0 8px;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.field{margin-top:16px}
+.field input,.field textarea,.field select{width:100%;min-height:46px;padding:10px 12px;border:var(--hair);background:#fffdf8;color:var(--ink);font:inherit;font-size:18px;border-radius:0}
+.field textarea{line-height:1.35;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:10px;margin-top:10px}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.styles label{display:block;border:var(--hair);background:var(--card);padding:12px 10px;text-align:center;cursor:pointer;font-family:var(--d);font-weight:700;font-size:17px}
+.styles small{display:block;font-family:var(--s);font-weight:400;font-style:italic;font-size:14px;color:var(--soft)}
+.styles input{position:absolute;opacity:0}
+.styles input:checked+span{display:block;margin:-12px -10px;padding:12px 10px;background:var(--ink);color:var(--paper)}
+.styles input:checked+span small{color:var(--paper)}
+.styles input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.btn[disabled]{opacity:.45;cursor:default}
+#tp-status{min-height:1.5em;margin:14px 0 0;font-size:16px;font-style:italic}
+@media (max-width:640px){.tool{padding-top:24px}.tool .preview{position:static}}
