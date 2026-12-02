@@ -28,7 +28,7 @@ TEMPLATES = [
                      ('Risoluto', 'https://www.notationcentral.com/product/risoluto/', 39.99),
                      ('Roman Ionic', 'https://www.notationcentral.com/product/roman-ionic/', 24.99)],
         'tag': 'The concert score',
-        'short': 'Engraved French capitals and a French-house serif for the tempo marks. Warm, ceremonial, and unmistakably a concert score.',
+        'short': 'The engraved elegance of a French concert edition. Warm, ceremonial, and made for the concert hall.',
         'lede': 'Engraved French capitals, a French-house serif for the tempo marks, and the generous spacing of a published concert score.',
         'about': 'The Ravel is the template for the concert hall, drawn from the French engraved editions of the early twentieth century. The title is set in engraved French capitals, the tempo marks in a French-house serif, and the instrument names in a classic book face. It reads like a published edition, and an orchestra plays it like one.',
         'best': 'Concert, pops, and holiday programs',
@@ -38,7 +38,7 @@ TEMPLATES = [
     {
         'slug': 'the-shostakovich', 'no': 'No. 2', 'name': 'The Shostakovich',
         'tag': 'The modern score',
-        'short': 'Wide-spaced geometric capitals, bold Bodoni tempo marks, and circled rehearsal numbers. Eight title-block layouts, each spaced to fit.',
+        'short': 'Clean, modern, and architectural, with eight title-block layouts. Made for new music, film, and games.',
         'lede': 'Wide-spaced geometric capitals, bold Bodoni tempo marks, and circled rehearsal numbers, with eight title-block layouts built in.',
         'about': 'The Shostakovich is clean, modern, and architectural. Titles are set in wide-spaced geometric capitals between fine rules, tempo marks in bold Bodoni, and rehearsal numbers in circles. It comes as eight files, one for each kind of title block: one or two title lines, with or without a subtitle, with or without a dedication. Choose the one that fits, and the spacing is already right.',
         'best': 'Contemporary, film, and game scores',
@@ -48,7 +48,7 @@ TEMPLATES = [
     {
         'slug': 'the-korngold', 'no': 'No. 3', 'name': 'The Korngold',
         'tag': 'The studio score',
-        'short': 'Bold Times titles, condensed instrument names, and large time signatures. The scoring-stage classic, readable from the back desk.',
+        'short': 'The scoring-stage classic. Bold, clear, and readable from the back desk when the clock is running.',
         'lede': 'Bold Times titles, condensed instrument names, and large time signatures: the clear, fast-reading page of the scoring stage.',
         'about': 'The Korngold is the clear, fast-reading page of the scoring stage. Bold Times titles, condensed instrument names, and large time signatures a conductor can catch at a glance. Nothing decorative, nothing in the way. When the red light is on and the clock is running, this is the page to put on the stands.',
         'best': 'Recording sessions and pops concerts',
@@ -281,12 +281,12 @@ def home():
     <div class="caps">Sibelius orchestral templates</div>
     <h1>Start from<br>a fair copy.</h1>
     {ORULE}
-    <p>Present a polished, professional score and parts to every ensemble you work with. Three Sibelius templates with the engraving already done, so your time goes to the music.</p>
+    <p>Present a polished, professional score and parts to every ensemble you work with. Three Sibelius templates, made by a working orchestrator and proven on the concert stage and the scoring stage.</p>
     <div class="actions">
       <a class="btn btn-solid" href="#templates">Choose a template · {usd(PRICE)}</a>
       <a class="btn" href="/templates/complete-set/">All three · {usd(BUNDLE["price"])}</a>
     </div>
-    <p class="micro">One-time purchase. Instant download.</p>
+    <p class="micro">One-time purchase. Instant download. Free updates.</p>
   </div>
   <div class="sheets">{sheets}
   </div>
@@ -297,7 +297,7 @@ def home():
 <section id="templates" class="band">
   <div class="wrap section">
     <div class="center">
-      <div class="caps">The collection</div>
+      <div class="caps">Tools for working composers</div>
       <h2 class="h2-italic">Three house styles for the orchestra</h2>
       <p class="sub">Each is a complete Sibelius score with all 24 parts laid out, titled, and numbered, ready to print on US or A3/A4 paper.</p>
     </div>
@@ -315,13 +315,13 @@ def home():
 
 <section class="wrap section">
   <div class="center">
-    <div class="caps">Why start from a template</div>
+    <div class="caps">Tested where it counts</div>
     <h2 class="h2-italic">Built properly, so you can spend your time writing</h2>
   </div>
   <div class="three">
     <div><h3>Publication-quality layout</h3><p>Every title, tempo mark, rehearsal mark, and bar number is set to the standard of a published edition, on the score and on every part. First impressions are made before a single note is played.</p></div>
     <div><h3>Everything in its place</h3><p>Titles, tempo marks, rehearsal marks, and page numbers sit exactly where players and conductors expect them, clear and easy to read.</p></div>
-    <div><h3>The setup is already done</h3><p>Every style, position, and spacing rule is already set. Skip the layout work and start writing in bar one.</p></div>
+    <div><h3>Hours back on every project</h3><p>Every style, position, and spacing rule is already set. Skip the layout work and start writing in bar one.</p></div>
   </div>
 </section>
 
@@ -367,7 +367,7 @@ def home():
 </section>
 
 <section class="cta">
-  <h2>Hand them a fair copy.</h2>
+  <h2>Make the first impression count.</h2>
   <div class="actions">
     <a class="btn btn-solid" href="#templates">Choose a template · {usd(PRICE)}</a>
     <a class="btn" href="/templates/complete-set/">All three · {usd(BUNDLE["price"])}</a>
@@ -527,7 +527,7 @@ def faq_page():
   <h1>Frequently asked questions</h1>
   <p class="lede">Everything people ask before they buy.</p>
   <div style="margin-top:36px">{faq_html(FAQ, open_first=False)}</div>
-  <div class="callout"><h2>Still not sure?</h2><p>Email <a href="mailto:{CONTACT}">{CONTACT}</a> and we will answer. Or <a href="/#templates">look through the three templates</a> and preview their pages.</p></div>
+  <div class="callout"><h2>Still not sure?</h2><p>Email <a href="mailto:{CONTACT}">{CONTACT}</a> and a working orchestrator will answer, usually within a day. Or <a href="/#templates">look through the three templates</a> and preview their pages.</p></div>
 </div>
 </main>
 ''' + foot() + '</body>\n</html>\n'
