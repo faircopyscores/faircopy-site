@@ -69,7 +69,7 @@ FAQ = [
     ('What do I get?', 'The Sibelius files for the full score and its 24 parts, in US sizes (11 × 17 score, 9 × 12 parts) and UK/EU sizes (A3 score, A4 parts). You also get PDFs showing how the score and parts print, and a short read-me.'),
     ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show, and version. The score and all 24 parts update together.'),
     ('Can I change the instrumentation?', 'Yes. It is an ordinary Sibelius score, so you can hide the staves you don’t need or add instruments in the usual way. Every part already has its own title block and tacet page.'),
-    ('How do I buy and get the files?', 'Press Buy and send the pre-filled email. We reply with a secure payment link, and your files arrive by email as soon as it is paid.'),
+    ('How do I buy and get the files?', None),
     ('Which fonts do I need?', 'Every download includes the free Norfolk music fonts, an engraved-style set made for Sibelius, along with any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a>, and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the previews. Notation Central takes 10% off Risoluto and Roman Ionic when you buy them together.'),
     ('Which versions of Sibelius does it work with?', 'The templates are made for the current version of Sibelius on Mac and Windows. If you use an older version, email us before you buy and we will confirm that it opens.'),
     ('Does it work with Dorico, Finale or MuseScore?', 'Not yet. These are Sibelius files.'),
@@ -100,8 +100,18 @@ def mail(subject, body=''):
     u = f'mailto:{CONTACT}?subject=' + quote(subject)
     return u + ('&amp;body=' + quote(body) if body else '')
 
+# Payhip checkout. Set PAYHIP_LIVE = True once payments are connected and the products are Visible.
+PAYHIP_LIVE = False
+PAYHIP = {'The Ravel': 'https://payhip.com/b/OcQvh', 'The Shostakovich': 'https://payhip.com/b/Yjl54',
+          'The Korngold': 'https://payhip.com/b/yPExL', 'The Complete Set': 'https://payhip.com/b/HTEif'}
+BUY_FAQ = ('Press Buy and pay by card on our secure checkout. Your files are ready to download straight away, with a receipt and your licence number by email. Keep a copy of the files, as the download link works once.'
+           if PAYHIP_LIVE else 'Press Buy and send the pre-filled email. We reply with a secure payment link, and your files arrive by email as soon as it is paid.')
+
 def buy_link(name, price):
+    if PAYHIP_LIVE and name in PAYHIP: return PAYHIP[name]
     return mail(f'Order: {name}', f'Hi Fair Copy,\n\nI’d like to buy {name} ({usd(price)}).\n\nPaper size I mostly use (US or A3/A4): \n\nThanks!')
+
+FAQ = [(q, a if a is not None else BUY_FAQ) for q, a in FAQ]
 
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
 
