@@ -73,7 +73,7 @@ FAQ = [
     ('Which fonts do I need?', 'Each download includes the free Norfolk music fonts (an engraved-style set built for Sibelius, shared under the SIL Open Font License) and any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a> and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the samples.'),
     ('Which versions of Sibelius does it work with?', 'The templates are made for current Sibelius on Mac and Windows. If you are on an older version, email us before you buy and we will confirm it opens.'),
     ('Does it work with Dorico, Finale or MuseScore?', 'Not yet. These are Sibelius files.'),
-    ('Can I see it before I buy?', 'Yes. Each template has a free sample PDF with two score pages and three parts, so you can print it and put it on a stand.'),
+    ('Can I see it before I buy?', 'Yes. Each template page has a preview PDF of the score and a few parts, so you can see exactly how your music will look on the page.'),
 ]
 
 # ---------------------------------------------------------------- helpers
@@ -268,7 +268,7 @@ def home():
       <a class="btn btn-solid" href="#templates">Choose a template · {usd(PRICE)}</a>
       <a class="btn" href="/templates/complete-set/">All three · {usd(BUNDLE["price"])}</a>
     </div>
-    <p class="micro">One-time purchase. Free sample PDF for every template.</p>
+    <p class="micro">One-time purchase. Instant download.</p>
   </div>
   <div class="sheets">{sheets}
   </div>
@@ -425,7 +425,7 @@ def product(t):
     {requires_html(t)}
     <a class="btn btn-solid" href="{buy_link(t["name"], PRICE)}">Buy {t["name"]} · {usd(PRICE)}</a>
     <a class="btn" href="/templates/complete-set/">All three for {usd(BUNDLE["price"])} · save {usd(BUNDLE["save"])}</a>
-    <a class="btn" href="{sample}" download>Download the free sample PDF</a>
+    <a class="btn" href="{sample}">Preview the pages (PDF)</a>
     <ul class="spec">{spec}
     </ul>
   </aside>
@@ -498,7 +498,7 @@ def bundle():
 ''' + foot() + '</body>\n</html>\n'
 
 def faq_page():
-    desc = 'Answers about Fair Copy Sibelius orchestral templates: what you get, paper sizes, fonts, Sibelius versions, how to buy and free sample PDFs.'
+    desc = 'Answers about Fair Copy Sibelius orchestral templates: what you get, paper sizes, fonts, Sibelius versions and how to buy.'
     lds = ld(faq_ld(FAQ)) + ld(crumbs_ld([('FAQ', '/faq/')]))
     return head('Sibelius Orchestral Template FAQ | Fair Copy', desc, '/faq/', '/og/fair-copy.png', lds) + f'''
 <main id="main">
@@ -507,7 +507,7 @@ def faq_page():
   <h1>Frequently asked questions</h1>
   <p class="lede">What people ask before buying a Sibelius orchestral template.</p>
   <div style="margin-top:36px">{faq_html(FAQ, open_first=False)}</div>
-  <div class="callout"><h2>Still not sure?</h2><p>Email <a href="mailto:{CONTACT}">{CONTACT}</a> and ask. Or <a href="/#templates">look at the three templates</a> and download a free sample PDF.</p></div>
+  <div class="callout"><h2>Still not sure?</h2><p>Email <a href="mailto:{CONTACT}">{CONTACT}</a> and ask. Or <a href="/#templates">look at the three templates</a> and preview their pages.</p></div>
 </div>
 </main>
 ''' + foot() + '</body>\n</html>\n'
