@@ -25,8 +25,5 @@ os.makedirs(f'{PUB}/og', exist_ok=True)
 og(f'{PUB}/og/fair-copy.png', 'Sibelius orchestral templates', 'Start from\na fair copy.', 'Score and 24 parts, studio-ready,\nprint-ready in US and A3/A4.', 'the-ravel')
 for slug, name, sub in [('the-ravel', 'The Ravel', 'The concert score.\nA Sibelius orchestral template.'), ('the-shostakovich', 'The\nShostakovich', 'The modern score.\nA Sibelius orchestral template.'), ('the-korngold', 'The Korngold', 'The studio score.\nA Sibelius orchestral template.')]:
     og(f'{PUB}/og/{slug}.png', 'Fair Copy template', name, sub, slug)
-for size, name in [(180, 'apple-touch-icon.png'), (192, 'icon-192.png'), (512, 'icon-512.png')]:
-    im = Image.new('RGB', (size * 4, size * 4), PAPER); d = ImageDraw.Draw(im); c = size * 2; r = size * 1.15
-    d.polygon([(c, c - r), (c + r, c), (c, c + r), (c - r, c)], fill=INK)
-    im.resize((size, size), Image.LANCZOS).save(f'{PUB}/{name}', 'PNG', optimize=True)
+# App icons and favicon: see make_icons.py
 print('og ok')
