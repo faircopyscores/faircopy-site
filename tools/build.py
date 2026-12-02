@@ -140,7 +140,7 @@ def home():
     <div class="caps">Orchestral templates for Sibelius</div>
     <h1>Start from<br>a fair copy.</h1>
     {ORULE}
-    <p>Full scores and parts, styled and spaced the way a publisher would hand them to an orchestra. Open the file, type your title, write music.</p>
+    <p>Full scores and parts, styled and spaced the way a publisher would hand them to an orchestra, with studio-ready titles and page numbering throughout. Open the file, type your title, write music.</p>
     <div class="actions">
       <a class="btn btn-solid" href="#templates">See the templates</a>
       <a class="btn" href="#set">All three for {BUNDLE["price"]}</a>
@@ -174,6 +174,7 @@ def home():
     <p>Spacing lives in the styles and engraving rules, not in hand-dragged objects. Change the paper size and the layout follows.</p>
   </div>
   <dl class="facts">
+    <div><dt>Studio-ready titling</dt><dd>Every score and part is titled and page-numbered the way scoring stages and orchestra librarians expect, so players find their place at a glance.</dd></div>
     <div><dt>Full score</dt><dd>Tabloid, 11 × 17 in, mirrored margins.</dd></div>
     <div><dt>24 parts</dt><dd>9 × 12 in, titles and spacing set for each.</dd></div>
     <div><dt>Full orchestra</dt><dd>Triple winds, four horns, harp, organ, choir, three percussion staves, strings.</dd></div>
@@ -220,6 +221,7 @@ def product(t):
     <ul class="spec">
       <li>For Sibelius, Mac and Windows</li>
       <li>Full score, 11 × 17 in, and 24 parts, 9 × 12 in</li>
+      <li>Studio-ready titles and page numbering on score and parts</li>
       <li>Title, composer and show typed once in File › Info</li>
       <li>Best for: {t["best"]}</li>
     </ul>
