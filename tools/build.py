@@ -68,8 +68,8 @@ COMMON_SPEC = [
 FAQ = [
     ('What do I get?', 'The Sibelius files for the full score, with part formatting built in, in US sizes (11 × 17 score, 9 × 12 parts) and UK/EU sizes (A3 score, A4 parts). You also get PDFs showing how the score and parts print, and a short read-me.'),
     ('How do I put in my title?', 'Open File › Info in Sibelius and type the title, composer, arranger, show, and version. The score and the parts update together.'),
-    ('Are the parts ready to print?', 'The part formatting is: titles, headers, page numbers, and tacet pages all match the score. The score itself is condensed, with pairs of winds and brass sharing a staff, so you separate those into individual players when you make the parts.'),
-    ('Can I change the instrumentation?', 'Yes. It is an ordinary Sibelius score, so you can hide the staves you don’t need or add instruments in the usual way.'),
+    ('Are the parts ready to print?', 'The part formatting is: titles, headers, page numbers, and tacet pages all match the score. The score itself is condensed, with pairs of winds and brass sharing a staff, so you separate those into individual players when you make the parts. For any instrument you add, copy the layout from one of the existing parts and it will match perfectly. The read-me shows how.'),
+    ('Can I change the instrumentation?', 'Yes. It is an ordinary Sibelius score, so you can hide the staves you don’t need or add instruments in the usual way. To make a new instrument’s part match, copy the layout from one of the existing parts.'),
     ('How do I buy and get the files?', None),
     ('Which fonts do I need?', 'Every download includes the free Norfolk music fonts, an engraved-style set made for Sibelius, along with any other free fonts the template uses. The Shostakovich also uses Futura and PT Serif, which come with every Mac. The Korngold uses Opus, which comes with Sibelius, plus Times New Roman and Arial Narrow. <strong>The Ravel needs three fonts sold separately by Notation Central:</strong> <a href="https://www.notationcentral.com/product/pantheon-v/">Pantheon V</a>, <a href="https://www.notationcentral.com/product/risoluto/">Risoluto</a>, and <a href="https://www.notationcentral.com/product/roman-ionic/">Roman Ionic</a>. Without them it will not look like the previews. Notation Central takes 10% off Risoluto and Roman Ionic when you buy them together.'),
     ('Which versions of Sibelius does it work with?', 'The templates are made for the current version of Sibelius on Mac and Windows. If you use an older version, email us before you buy and we will confirm that it opens.'),
@@ -465,7 +465,7 @@ def product(t):
 <section class="wrap section split">
   <div class="side">
     <h2>The orchestra</h2>
-    <p style="margin:18px 0 0;max-width:360px">A full symphonic line-up, ready to trim. Hide the staves you don’t need. Winds and brass are condensed in the score, so separate them into individual players when you make the parts.</p>
+    <p style="margin:18px 0 0;max-width:360px">A full symphonic line-up, ready to trim. Hide the staves you don’t need. Winds and brass are condensed in the score, so separate them into individual players when you make the parts. Copy the layout from an existing part to any you add, and they will match perfectly.</p>
   </div>
   <div class="main-col groups">
     <div><h3>Woodwinds</h3><p>Flutes 1.2, Piccolo 3, Oboes 1.2, English Horn, Clarinets 1.2 in B♭, Bass Clarinet, Bassoons 1.2, Contrabassoon</p></div>
